@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Container diagram for Project Bootstrap</title>
+  <desc id="description">C4 container diagram showing the Tkinter desktop launcher, bootstrap CLI, prerequisite checker, template and configuration catalog, and external dependencies.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#020617" flood-opacity="0.3"/>
+    </filter>
+    <style>
+      .title { font: 700 34px Inter, Pretendard, Arial, sans-serif; fill: #f8fafc; }
+      .subtitle { font: 400 15px Inter, Pretendard, Arial, sans-serif; fill: #94a3b8; }
+      .boundary { font: 700 14px Inter, Pretendard, Arial, sans-serif; letter-spacing: 1.3px; fill: #7dd3fc; }
+      .type { font: 700 12px Inter, Pretendard, Arial, sans-serif; letter-spacing: 1.2px; fill: #cffafe; }
+      .name { font: 700 21px Inter, Pretendard, Arial, sans-serif; fill: #ffffff; }
+      .tech { font: 600 13px Inter, Pretendard, Arial, sans-serif; fill: #bae6fd; }
+      .body { font: 400 14px Inter, Pretendard, Arial, sans-serif; fill: #e2e8f0; }
+      .label { font: 600 12px Inter, Pretendard, Arial, sans-serif; fill: #cbd5e1; }
+      .rel { font: 600 12px Inter, Pretendard, Arial, sans-serif; fill: #cbd5e1; paint-order: stroke; stroke: #07111f; stroke-width: 7px; stroke-linejoin: round; }
+      .reltech { font: 400 12px Inter, Pretendard, Arial, sans-serif; fill: #94a3b8; paint-order: stroke; stroke: #07111f; stroke-width: 7px; stroke-linejoin: round; }
+      .legend { font: 500 13px Inter, Pretendard, Arial, sans-serif; fill: #cbd5e1; }
+      .line { fill: none; stroke: #94a3b8; stroke-width: 2.1; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#07111f"/>
+  <circle cx="1470" cy="70" r="250" fill="#0ea5e9" opacity="0.07"/>
+  <circle cx="80" cy="940" r="240" fill="#8b5cf6" opacity="0.06"/>
+
+  <text x="60" y="65" class="title">Container diagram for Project Bootstrap</text>
+  <text x="60" y="96" class="subtitle">Scope: Project Bootstrap software system · Level 2 · Executable applications and data stores</text>
+
+  <rect x="290" y="135" width="980" height="700" rx="28" fill="#0b1d31" stroke="#0ea5e9" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <text x="320" y="170" class="boundary">PROJECT BOOTSTRAP · SOFTWARE SYSTEM BOUNDARY</text>
+
+  <path class="line" d="M 250 330 L 345 300"/>
+  <path class="line" d="M 250 390 C 300 440, 305 490, 345 515"/>
+  <path class="line" d="M 250 365 C 420 395, 630 400, 760 355"/>
+
+  <path class="line" d="M 645 300 L 760 300"/>
+
+  <path class="line" d="M 925 410 L 925 540"/>
+
+  <path class="line" d="M 1080 270 C 1180 250, 1220 235, 1330 235"/>
+
+  <path class="line" d="M 1080 330 C 1190 360, 1220 445, 1330 470"/>
+
+  <path class="line" d="M 1080 380 C 1180 480, 1220 675, 1330 705"/>
+
+  <path class="line" d="M 645 590 C 930 660, 1090 250, 1330 250"/>
+
+  <g filter="url(#shadow)">
+    <rect x="45" y="280" width="205" height="145" rx="18" fill="#b45309" stroke="#fbbf24" stroke-width="2"/>
+    <text x="68" y="313" class="type" fill="#fef3c7">PERSON</text>
+    <text x="68" y="350" class="name">Developer</text>
+    <text x="68" y="380" class="body">Creates and continues</text>
+    <text x="68" y="402" class="body">working on a project.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="345" y="215" width="300" height="180" rx="20" fill="#0e7490" stroke="#67e8f9" stroke-width="2"/>
+    <text x="370" y="248" class="type">CONTAINER · DESKTOP APPLICATION</text>
+    <text x="370" y="284" class="name">Tkinter Launcher</text>
+    <text x="370" y="310" class="tech">Python · Tkinter</text>
+    <text x="370" y="339" class="body">Collects project type, path, Git and</text>
+    <text x="370" y="361" class="body">add-on options; previews the command</text>
+    <text x="370" y="383" class="body">and displays streamed execution logs.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="760" y="215" width="320" height="195" rx="20" fill="#0369a1" stroke="#7dd3fc" stroke-width="2.5"/>
+    <text x="785" y="248" class="type">CONTAINER · COMMAND-LINE APP</text>
+    <text x="785" y="284" class="name">Bootstrap CLI</text>
+    <text x="785" y="310" class="tech">Python · argparse · subprocess</text>
+    <text x="785" y="339" class="body">Validates inputs, invokes the selected</text>
+    <text x="785" y="361" class="body">framework, performs platform post-processing,</text>
+    <text x="785" y="383" class="body">composes the harness/add-ons and initializes Git.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="345" y="505" width="300" height="170" rx="20" fill="#0e7490" stroke="#67e8f9" stroke-width="2"/>
+    <text x="370" y="538" class="type">CONTAINER · COMMAND-LINE APP</text>
+    <text x="370" y="574" class="name">Prerequisite Checker</text>
+    <text x="370" y="600" class="tech">Python · shutil · subprocess</text>
+    <text x="370" y="629" class="body">Detects required commands for a profile</text>
+    <text x="370" y="651" class="body">and can assist Linux package installation.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <path d="M 760 560 C 760 535, 1080 535, 1080 560 L 1080 690 C 1080 715, 760 715, 760 690 Z" fill="#6d28d9" stroke="#c4b5fd" stroke-width="2"/>
+    <ellipse cx="920" cy="560" rx="160" ry="25" fill="#7c3aed" stroke="#c4b5fd" stroke-width="2"/>
+    <text x="785" y="595" class="type" fill="#ede9fe">CONTAINER · FILE-BASED DATA STORE</text>
+    <text x="785" y="625" class="name">Template &amp; Config Catalog</text>
+    <text x="785" y="649" class="tech" fill="#ede9fe">JSON · Markdown · TS/Dart templates</text>
+    <text x="785" y="674" class="body">Profiles, architecture rules, WorkDocs,</text>
+    <text x="785" y="694" class="body">scaffold files and optional add-ons.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1330" y="175" width="230" height="140" rx="18" fill="#334155" stroke="#64748b" stroke-width="2"/>
+    <text x="1353" y="207" class="type" fill="#cbd5e1">EXTERNAL SYSTEM</text>
+    <text x="1353" y="243" class="name">Toolchains</text>
+    <text x="1353" y="271" class="body">Next.js · WXT · Electron</text>
+    <text x="1353" y="293" class="body">Flutter · npm/npx</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1330" y="410" width="230" height="140" rx="18" fill="#334155" stroke="#64748b" stroke-width="2"/>
+    <text x="1353" y="442" class="type" fill="#cbd5e1">EXTERNAL SYSTEM</text>
+    <text x="1353" y="478" class="name">Local Git</text>
+    <text x="1353" y="506" class="body">Repository metadata and</text>
+    <text x="1353" y="528" class="body">first scaffold commit.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1330" y="645" width="230" height="160" rx="18" fill="#334155" stroke="#64748b" stroke-width="2"/>
+    <text x="1353" y="677" class="type" fill="#cbd5e1">EXTERNAL SYSTEM</text>
+    <text x="1353" y="713" class="name">Generated Project</text>
+    <text x="1353" y="741" class="body">Framework code, scaffold,</text>
+    <text x="1353" y="763" class="body">AgentWorks, add-ons and</text>
+    <text x="1353" y="785" class="body">local Git repository.</text>
+  </g>
+
+  <g aria-label="Relationship labels">
+    <text x="55" y="266" class="rel">Chooses options and starts GUI flow</text>
+    <text x="55" y="461" class="rel">Runs prerequisite checks</text>
+    <text x="410" y="435" class="rel">Can invoke the CLI directly with arguments</text>
+    <text x="650" y="194" class="rel">Starts CLI process and streams logs</text>
+    <text x="713" y="212" class="reltech">subprocess / stdout</text>
+    <text x="945" y="458" class="rel">Reads project profiles,</text>
+    <text x="945" y="477" class="rel">templates and docs</text>
+    <text x="945" y="499" class="reltech">filesystem</text>
+    <text x="1095" y="196" class="rel">Invokes initialization commands</text>
+    <text x="1165" y="255" class="reltech">npx / flutter CLI</text>
+    <text x="1110" y="391" class="rel">Initializes and commits</text>
+    <text x="1180" y="415" class="reltech">git CLI</text>
+    <text x="1085" y="557" class="rel">Writes scaffold, harness and add-ons</text>
+    <text x="1170" y="582" class="reltech">local filesystem</text>
+    <text x="670" y="755" class="rel">Checks command availability; optional Linux install</text>
+    <text x="845" y="780" class="reltech">PATH lookup / apt</text>
+  </g>
+
+  <g transform="translate(60 920)">
+    <text x="0" y="0" class="label">KEY</text>
+    <rect x="52" y="-17" width="22" height="22" rx="5" fill="#b45309" stroke="#fbbf24"/>
+    <text x="84" y="0" class="legend">Person</text>
+    <rect x="158" y="-17" width="22" height="22" rx="5" fill="#0369a1" stroke="#7dd3fc"/>
+    <text x="190" y="0" class="legend">Executable container</text>
+    <ellipse cx="372" cy="-6" rx="13" ry="11" fill="#6d28d9" stroke="#c4b5fd"/>
+    <text x="394" y="0" class="legend">File-based data store</text>
+    <rect x="555" y="-17" width="22" height="22" rx="5" fill="#334155" stroke="#64748b"/>
+    <text x="587" y="0" class="legend">External system</text>
+    <line x1="735" y1="-6" x2="783" y2="-6" class="line"/>
+    <text x="800" y="0" class="legend">Labelled, one-way relationship</text>
+  </g>
+</svg>

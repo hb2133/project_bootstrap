@@ -6,6 +6,26 @@
 
 ![Project Bootstrap의 Next.js 프로젝트 생성 화면](docs/images/project-bootstrap-launcher.png)
 
+## C4 아키텍처 다이어그램
+
+Project Bootstrap의 책임과 외부 연동을 C4 모델의 System Context와 Container 단계로 문서화했습니다.
+
+### 1. System Context
+
+![Project Bootstrap System Context diagram](docs/architecture/project-bootstrap-system-context.png)
+
+개발자와 AI 코딩 에이전트가 Project Bootstrap 및 생성된 프로젝트와 어떻게 관계를 맺는지, 프레임워크 도구·Git이 어떤 외부 의존성인지 보여줍니다.
+
+### 2. Container
+
+![Project Bootstrap Container diagram](docs/architecture/project-bootstrap-container.png)
+
+Project Bootstrap 경계 안의 Tkinter 실행기, Bootstrap CLI, 필수 도구 점검기, 템플릿·설정 카탈로그가 어떤 책임을 나눠 갖고 통신하는지 보여줍니다.
+
+- [다이어그램 해설과 모델링 근거](docs/architecture/README.md)
+- [System Context SVG 원본](docs/architecture/project-bootstrap-system-context.svg)
+- [Container SVG 원본](docs/architecture/project-bootstrap-container.svg)
+
 ## 주요 기능
 
 - Next.js, WXT, Electron, Flutter 데스크톱·모바일 프로젝트 초기화

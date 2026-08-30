@@ -1,6 +1,6 @@
 # TODO
 
-- [ ] TODO_01_PrepareAndPublish
+- [x] TODO_01_PrepareAndPublish
 
 Current Focus:
-- TODO_01_PrepareAndPublish
+- 없음

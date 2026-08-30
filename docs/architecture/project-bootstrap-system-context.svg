@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">System Context diagram for Project Bootstrap</title>
+  <desc id="description">C4 system context diagram showing a developer, an AI coding agent, Project Bootstrap, framework toolchains, local Git, and a generated project workspace.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#020617" flood-opacity="0.32"/>
+    </filter>
+    <style>
+      .title { font: 700 34px Inter, Pretendard, Arial, sans-serif; fill: #f8fafc; }
+      .subtitle { font: 400 16px Inter, Pretendard, Arial, sans-serif; fill: #94a3b8; }
+      .type { font: 700 13px Inter, Pretendard, Arial, sans-serif; letter-spacing: 1.4px; fill: #bae6fd; }
+      .name { font: 700 24px Inter, Pretendard, Arial, sans-serif; fill: #ffffff; }
+      .body { font: 400 15px Inter, Pretendard, Arial, sans-serif; fill: #e2e8f0; }
+      .label { font: 600 13px Inter, Pretendard, Arial, sans-serif; fill: #cbd5e1; }
+      .rel { font: 600 13px Inter, Pretendard, Arial, sans-serif; fill: #cbd5e1; paint-order: stroke; stroke: #07111f; stroke-width: 7px; stroke-linejoin: round; }
+      .reltech { font: 400 13px Inter, Pretendard, Arial, sans-serif; fill: #94a3b8; paint-order: stroke; stroke: #07111f; stroke-width: 7px; stroke-linejoin: round; }
+      .legend { font: 500 13px Inter, Pretendard, Arial, sans-serif; fill: #cbd5e1; }
+      .line { fill: none; stroke: #94a3b8; stroke-width: 2.2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#07111f"/>
+  <circle cx="1410" cy="50" r="260" fill="#0ea5e9" opacity="0.08"/>
+  <circle cx="120" cy="970" r="260" fill="#8b5cf6" opacity="0.07"/>
+
+  <text x="70" y="70" class="title">System Context diagram for Project Bootstrap</text>
+  <text x="70" y="102" class="subtitle">Scope: Project Bootstrap software system · Level 1 · Big-picture users and external dependencies</text>
+
+  <path class="line" d="M 370 353 C 470 353, 495 382, 575 402"/>
+
+  <path class="line" d="M 370 690 C 660 690, 875 780, 1190 780"/>
+
+  <path class="line" d="M 370 430 C 560 595, 835 755, 1190 755"/>
+
+  <path class="line" d="M 1000 390 C 1080 335, 1110 277, 1190 260"/>
+
+  <path class="line" d="M 1000 460 C 1080 460, 1110 490, 1190 500"/>
+
+  <path class="line" d="M 1000 530 C 1075 610, 1110 690, 1190 735"/>
+
+  <g filter="url(#shadow)">
+    <rect x="70" y="270" width="300" height="180" rx="20" fill="#b45309" stroke="#fbbf24" stroke-width="2"/>
+    <text x="95" y="305" class="type" fill="#fef3c7">PERSON</text>
+    <text x="95" y="345" class="name">Developer</text>
+    <text x="95" y="378" class="body">Chooses a stack and options,</text>
+    <text x="95" y="402" class="body">then develops and reviews the</text>
+    <text x="95" y="426" class="body">generated application.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="70" y="610" width="300" height="160" rx="20" fill="#7c3aed" stroke="#c4b5fd" stroke-width="2"/>
+    <text x="95" y="645" class="type" fill="#ede9fe">SOFTWARE SYSTEM</text>
+    <text x="95" y="685" class="name">AI Coding Agent</text>
+    <text x="95" y="718" class="body">Codex, Claude, or another agent</text>
+    <text x="95" y="742" class="body">working from the generated harness.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="575" y="330" width="425" height="250" rx="26" fill="#0369a1" stroke="#7dd3fc" stroke-width="3"/>
+    <text x="610" y="375" class="type">SOFTWARE SYSTEM · IN SCOPE</text>
+    <text x="610" y="425" class="name" font-size="30">Project Bootstrap</text>
+    <text x="610" y="465" class="body">Generates a framework project together with</text>
+    <text x="610" y="491" class="body">architecture scaffolding, AgentWorks guidance,</text>
+    <text x="610" y="517" class="body">optional add-ons, and a repeatable Git-ready</text>
+    <text x="610" y="543" class="body">starting workflow for human–AI collaboration.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1190" y="180" width="340" height="160" rx="20" fill="#334155" stroke="#64748b" stroke-width="2"/>
+    <text x="1215" y="215" class="type" fill="#cbd5e1">SOFTWARE SYSTEM · EXTERNAL</text>
+    <text x="1215" y="255" class="name">Framework Toolchains</text>
+    <text x="1215" y="288" class="body">Next.js, WXT, Electron and Flutter</text>
+    <text x="1215" y="312" class="body">project initialization commands.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1190" y="420" width="340" height="160" rx="20" fill="#334155" stroke="#64748b" stroke-width="2"/>
+    <text x="1215" y="455" class="type" fill="#cbd5e1">SOFTWARE SYSTEM · EXTERNAL</text>
+    <text x="1215" y="495" class="name">Local Git</text>
+    <text x="1215" y="528" class="body">Creates a local repository and an</text>
+    <text x="1215" y="552" class="body">optional first scaffold commit.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1190" y="680" width="340" height="190" rx="20" fill="#334155" stroke="#64748b" stroke-width="2"/>
+    <text x="1215" y="715" class="type" fill="#cbd5e1">SOFTWARE SYSTEM · EXTERNAL</text>
+    <text x="1215" y="755" class="name">Generated Project</text>
+    <text x="1215" y="788" class="body">Target workspace containing framework</text>
+    <text x="1215" y="812" class="body">code, architecture scaffold, AgentWorks,</text>
+    <text x="1215" y="836" class="body">selected add-ons, and Git metadata.</text>
+  </g>
+
+  <g aria-label="Relationship labels">
+    <text x="405" y="330" class="rel">Selects a project type and launches generation</text>
+    <text x="530" y="625" class="rel">Develops and reviews the generated application</text>
+    <text x="545" y="720" class="rel">Reads rules and WorkDocs; implements and verifies changes</text>
+    <text x="1015" y="285" class="rel">Invokes framework</text>
+    <text x="1015" y="305" class="rel">initialization</text>
+    <text x="1058" y="326" class="reltech">npx / flutter CLI</text>
+    <text x="1015" y="430" class="rel">Initializes repository</text>
+    <text x="1015" y="450" class="rel">and first commit</text>
+    <text x="1095" y="477" class="reltech">git CLI</text>
+    <text x="1008" y="594" class="rel">Composes scaffold,</text>
+    <text x="1008" y="614" class="rel">AgentWorks and add-ons</text>
+    <text x="1075" y="638" class="reltech">local filesystem</text>
+  </g>
+
+  <g transform="translate(70 918)">
+    <text x="0" y="0" class="label">KEY</text>
+    <rect x="52" y="-17" width="22" height="22" rx="5" fill="#b45309" stroke="#fbbf24"/>
+    <text x="84" y="0" class="legend">Person</text>
+    <rect x="158" y="-17" width="22" height="22" rx="5" fill="#0369a1" stroke="#7dd3fc"/>
+    <text x="190" y="0" class="legend">System in scope</text>
+    <rect x="322" y="-17" width="22" height="22" rx="5" fill="#334155" stroke="#64748b"/>
+    <text x="354" y="0" class="legend">External system</text>
+    <line x1="500" y1="-6" x2="548" y2="-6" class="line"/>
+    <text x="565" y="0" class="legend">Labelled, one-way relationship</text>
+  </g>
+</svg>
