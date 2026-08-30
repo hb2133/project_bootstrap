@@ -20,4 +20,4 @@
 - `https://c4model.com/diagrams/container`
 
 ## Current Status
-- PNG와 SVG 다이어그램, 해설 문서 작성 및 검증 완료.
+- 고유명사·기술 스택은 영어로 유지하고 설명은 한글화한 PNG·SVG 다이어그램과 해설 문서 작성 및 검증 완료.

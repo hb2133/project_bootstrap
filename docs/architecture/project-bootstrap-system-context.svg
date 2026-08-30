@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
-  <title id="title">System Context diagram for Project Bootstrap</title>
-  <desc id="description">C4 system context diagram showing a developer, an AI coding agent, Project Bootstrap, framework toolchains, local Git, and a generated project workspace.</desc>
+  <title id="title">Project Bootstrap System Context 다이어그램</title>
+  <desc id="description">개발자, AI 코딩 에이전트, Project Bootstrap, 프레임워크 도구, 로컬 Git과 생성 프로젝트의 관계를 보여주는 C4 System Context 다이어그램입니다.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
@@ -26,8 +26,8 @@
   <circle cx="1410" cy="50" r="260" fill="#0ea5e9" opacity="0.08"/>
   <circle cx="120" cy="970" r="260" fill="#8b5cf6" opacity="0.07"/>
 
-  <text x="70" y="70" class="title">System Context diagram for Project Bootstrap</text>
-  <text x="70" y="102" class="subtitle">Scope: Project Bootstrap software system · Level 1 · Big-picture users and external dependencies</text>
+  <text x="70" y="70" class="title">Project Bootstrap System Context 다이어그램</text>
+  <text x="70" y="102" class="subtitle">범위: Project Bootstrap 소프트웨어 시스템 · Level 1 · 사용자와 외부 의존성</text>
 
   <path class="line" d="M 370 353 C 470 353, 495 382, 575 402"/>
 
@@ -45,78 +45,79 @@
     <rect x="70" y="270" width="300" height="180" rx="20" fill="#b45309" stroke="#fbbf24" stroke-width="2"/>
     <text x="95" y="305" class="type" fill="#fef3c7">PERSON</text>
     <text x="95" y="345" class="name">Developer</text>
-    <text x="95" y="378" class="body">Chooses a stack and options,</text>
-    <text x="95" y="402" class="body">then develops and reviews the</text>
-    <text x="95" y="426" class="body">generated application.</text>
+    <text x="95" y="378" class="body">기술 스택과 옵션을 선택하고</text>
+    <text x="95" y="402" class="body">생성된 애플리케이션을 개발·검토하는</text>
+    <text x="95" y="426" class="body">프로젝트 개발자입니다.</text>
   </g>
 
   <g filter="url(#shadow)">
     <rect x="70" y="610" width="300" height="160" rx="20" fill="#7c3aed" stroke="#c4b5fd" stroke-width="2"/>
     <text x="95" y="645" class="type" fill="#ede9fe">SOFTWARE SYSTEM</text>
     <text x="95" y="685" class="name">AI Coding Agent</text>
-    <text x="95" y="718" class="body">Codex, Claude, or another agent</text>
-    <text x="95" y="742" class="body">working from the generated harness.</text>
+    <text x="95" y="714" class="body">생성된 협업 하네스의 규칙을 읽고</text>
+    <text x="95" y="738" class="body">작업하는 Codex·Claude 등의</text>
+    <text x="95" y="762" class="body">AI 코딩 에이전트입니다.</text>
   </g>
 
   <g filter="url(#shadow)">
     <rect x="575" y="330" width="425" height="250" rx="26" fill="#0369a1" stroke="#7dd3fc" stroke-width="3"/>
     <text x="610" y="375" class="type">SOFTWARE SYSTEM · IN SCOPE</text>
     <text x="610" y="425" class="name" font-size="30">Project Bootstrap</text>
-    <text x="610" y="465" class="body">Generates a framework project together with</text>
-    <text x="610" y="491" class="body">architecture scaffolding, AgentWorks guidance,</text>
-    <text x="610" y="517" class="body">optional add-ons, and a repeatable Git-ready</text>
-    <text x="610" y="543" class="body">starting workflow for human–AI collaboration.</text>
+    <text x="610" y="465" class="body">프레임워크 프로젝트와 아키텍처 골격,</text>
+    <text x="610" y="491" class="body">AgentWorks 가이드, 선택형 애드온을 합성해</text>
+    <text x="610" y="517" class="body">사람과 AI가 같은 규칙으로 바로 개발하는</text>
+    <text x="610" y="543" class="body">Git-ready 시작 환경을 만듭니다.</text>
   </g>
 
   <g filter="url(#shadow)">
     <rect x="1190" y="180" width="340" height="160" rx="20" fill="#334155" stroke="#64748b" stroke-width="2"/>
     <text x="1215" y="215" class="type" fill="#cbd5e1">SOFTWARE SYSTEM · EXTERNAL</text>
     <text x="1215" y="255" class="name">Framework Toolchains</text>
-    <text x="1215" y="288" class="body">Next.js, WXT, Electron and Flutter</text>
-    <text x="1215" y="312" class="body">project initialization commands.</text>
+    <text x="1215" y="288" class="body">Next.js, WXT, Electron, Flutter의</text>
+    <text x="1215" y="312" class="body">프로젝트 초기화 명령을 제공합니다.</text>
   </g>
 
   <g filter="url(#shadow)">
     <rect x="1190" y="420" width="340" height="160" rx="20" fill="#334155" stroke="#64748b" stroke-width="2"/>
     <text x="1215" y="455" class="type" fill="#cbd5e1">SOFTWARE SYSTEM · EXTERNAL</text>
     <text x="1215" y="495" class="name">Local Git</text>
-    <text x="1215" y="528" class="body">Creates a local repository and an</text>
-    <text x="1215" y="552" class="body">optional first scaffold commit.</text>
+    <text x="1215" y="528" class="body">로컬 저장소를 초기화하고 선택에 따라</text>
+    <text x="1215" y="552" class="body">첫 스캐폴드 커밋을 생성합니다.</text>
   </g>
 
   <g filter="url(#shadow)">
     <rect x="1190" y="680" width="340" height="190" rx="20" fill="#334155" stroke="#64748b" stroke-width="2"/>
     <text x="1215" y="715" class="type" fill="#cbd5e1">SOFTWARE SYSTEM · EXTERNAL</text>
     <text x="1215" y="755" class="name">Generated Project</text>
-    <text x="1215" y="788" class="body">Target workspace containing framework</text>
-    <text x="1215" y="812" class="body">code, architecture scaffold, AgentWorks,</text>
-    <text x="1215" y="836" class="body">selected add-ons, and Git metadata.</text>
+    <text x="1215" y="788" class="body">프레임워크 코드, 아키텍처 골격,</text>
+    <text x="1215" y="812" class="body">AgentWorks, 선택형 애드온과 Git 정보를</text>
+    <text x="1215" y="836" class="body">포함하는 대상 작업 공간입니다.</text>
   </g>
 
   <g aria-label="Relationship labels">
-    <text x="405" y="330" class="rel">Selects a project type and launches generation</text>
-    <text x="530" y="625" class="rel">Develops and reviews the generated application</text>
-    <text x="545" y="720" class="rel">Reads rules and WorkDocs; implements and verifies changes</text>
-    <text x="1015" y="285" class="rel">Invokes framework</text>
-    <text x="1015" y="305" class="rel">initialization</text>
+    <text x="405" y="330" class="rel">프로젝트 유형·옵션을 선택해 생성을 실행합니다</text>
+    <text x="530" y="625" class="rel">생성된 애플리케이션을 개발·검토합니다</text>
+    <text x="545" y="720" class="rel">규칙과 WorkDocs를 읽고 구현·검증합니다</text>
+    <text x="1015" y="285" class="rel">프레임워크 초기화</text>
+    <text x="1015" y="305" class="rel">명령을 호출합니다</text>
     <text x="1058" y="326" class="reltech">npx / flutter CLI</text>
-    <text x="1015" y="430" class="rel">Initializes repository</text>
-    <text x="1015" y="450" class="rel">and first commit</text>
+    <text x="1015" y="430" class="rel">저장소와 첫 커밋을</text>
+    <text x="1015" y="450" class="rel">초기화합니다</text>
     <text x="1095" y="477" class="reltech">git CLI</text>
-    <text x="1008" y="594" class="rel">Composes scaffold,</text>
-    <text x="1008" y="614" class="rel">AgentWorks and add-ons</text>
+    <text x="1008" y="594" class="rel">스캐폴드·AgentWorks·</text>
+    <text x="1008" y="614" class="rel">애드온을 합성합니다</text>
     <text x="1075" y="638" class="reltech">local filesystem</text>
   </g>
 
   <g transform="translate(70 918)">
     <text x="0" y="0" class="label">KEY</text>
     <rect x="52" y="-17" width="22" height="22" rx="5" fill="#b45309" stroke="#fbbf24"/>
-    <text x="84" y="0" class="legend">Person</text>
+    <text x="84" y="0" class="legend">사용자</text>
     <rect x="158" y="-17" width="22" height="22" rx="5" fill="#0369a1" stroke="#7dd3fc"/>
-    <text x="190" y="0" class="legend">System in scope</text>
+    <text x="190" y="0" class="legend">범위 내 시스템</text>
     <rect x="322" y="-17" width="22" height="22" rx="5" fill="#334155" stroke="#64748b"/>
-    <text x="354" y="0" class="legend">External system</text>
+    <text x="354" y="0" class="legend">외부 시스템</text>
     <line x1="500" y1="-6" x2="548" y2="-6" class="line"/>
-    <text x="565" y="0" class="legend">Labelled, one-way relationship</text>
+    <text x="565" y="0" class="legend">라벨이 있는 단방향 관계</text>
   </g>
 </svg>

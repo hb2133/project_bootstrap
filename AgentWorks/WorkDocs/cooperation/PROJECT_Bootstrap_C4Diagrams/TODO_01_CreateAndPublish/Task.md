@@ -16,11 +16,12 @@
 
 ## Implementation Notes
 - 1600×1000 System Context 및 Container 다이어그램을 SVG로 작성하고 PNG로 렌더링했다.
+- 프로젝트명·컨테이너명·기술 스택·C4 타입은 영어로 유지하고 책임 설명, 관계 라벨과 범례는 한글로 현지화했다.
 - `docs/architecture/README.md`에 범위, 요소, 관계, 표기 원칙과 C4 공식 출처를 기록했다.
 - 루트 README에 두 다이어그램과 원본·해설 링크를 추가했다.
 
 ## Result
-- SVG XML 파싱, 1600×1000 PNG 렌더링, Python 컴파일과 프로젝트 생성 드라이런이 통과했다.
+- SVG XML 파싱, 1600×1000 PNG 렌더링과 한글 가독성 확인, Python 컴파일과 프로젝트 생성 드라이런이 통과했다.
 
 ## History Index
 - `review/R01_2026-08-30_AI.md`
