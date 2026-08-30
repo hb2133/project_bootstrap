@@ -1,0 +1,618 @@
+{
+  "agent_template": "AGENTS.md",
+  "git_defaults": {
+    "user_name": "MonNon92",
+    "user_email": "225803304+MonNon92@users.noreply.github.com"
+  },
+  "addons": {
+    "supabase": {
+      "label": "Supabase",
+      "summary": "Supabase Database/Auth 연동을 준비하는 플랫폼별 기반 골격과 매뉴얼",
+      "profiles": {
+        "nodejs-front": {
+          "display_name": "Supabase (Node.js)",
+          "template_path": "addons/supabase/profiles/nodejs-front/scaffold",
+          "output_path": "src/core/addons/supabase",
+          "package_dependencies": [
+            "@supabase/supabase-js",
+            "@supabase/ssr"
+          ],
+          "docs_copy": [
+            {
+              "path": "addons/supabase/docs/SUPABASE_INTEGRATION_WORKFLOW.md",
+              "destination": "addons/supabase",
+              "mode": "file"
+            },
+            {
+              "path": "addons/supabase/profiles/nodejs-front/docs/SUPABASE_NODEJS_GUIDE.md",
+              "destination": "addons/supabase",
+              "mode": "file"
+            }
+          ]
+        },
+        "wxt-browser-extension": {
+          "display_name": "Supabase (WXT)",
+          "template_path": "addons/supabase/profiles/wxt-browser-extension/scaffold",
+          "output_path": "src/core/addons/supabase",
+          "package_dependencies": [
+            "@supabase/supabase-js"
+          ],
+          "docs_copy": [
+            {
+              "path": "addons/supabase/docs/SUPABASE_INTEGRATION_WORKFLOW.md",
+              "destination": "addons/supabase",
+              "mode": "file"
+            },
+            {
+              "path": "addons/supabase/profiles/wxt-browser-extension/docs/SUPABASE_WXT_GUIDE.md",
+              "destination": "addons/supabase",
+              "mode": "file"
+            }
+          ]
+        },
+        "electron-desktop": {
+          "display_name": "Supabase (Electron)",
+          "template_path": "addons/supabase/profiles/electron-desktop/scaffold",
+          "output_path": "src/core/addons/supabase",
+          "package_dependencies": [
+            "@supabase/supabase-js"
+          ],
+          "docs_copy": [
+            {
+              "path": "addons/supabase/docs/SUPABASE_INTEGRATION_WORKFLOW.md",
+              "destination": "addons/supabase",
+              "mode": "file"
+            },
+            {
+              "path": "addons/supabase/profiles/electron-desktop/docs/SUPABASE_ELECTRON_GUIDE.md",
+              "destination": "addons/supabase",
+              "mode": "file"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "project_types": {
+    "nodejs-front": {
+      "scaffold_dirs": [
+        "src/app/navigation",
+        "src/app/panel_layer",
+        "src/app/shell",
+        "src/core/config",
+        "src/core/infra",
+        "src/core/localization",
+        "src/core/services",
+        "src/design",
+        "src/managers",
+        "src/panels/base",
+        "src/panels/layered"
+      ],
+      "scaffold_files": [
+        {
+          "path": "src/app/page.tsx",
+          "content": "import { AppShell } from './shell/AppShell';\n\nexport default function Home()\n{\n    return <AppShell />;\n}\n"
+        },
+        {
+          "path": "src/app/navigation/AppNavigator.ts",
+          "content": "export type AppRouteIntent = {\n    PanelId: string;\n    Payload?: unknown;\n};\n\nexport class AppNavigator\n{\n    public Navigate(intent: AppRouteIntent): void\n    {\n        void intent;\n    }\n}\n"
+        },
+        {
+          "path": "src/app/panel_layer/PanelLayerHost.tsx",
+          "content": "import type { PropsWithChildren } from 'react';\n\nexport function PanelLayerHost(props: PropsWithChildren)\n{\n    return <>{props.children}</>;\n}\n"
+        },
+        {
+          "path": "src/app/shell/AppShell.tsx",
+          "content": "export function AppShell()\n{\n    return (\n        <main>\n            <h1>AppShell</h1>\n            <p>Panel-Section bootstrap shell.</p>\n        </main>\n    );\n}\n"
+        },
+        {
+          "path": "src/core/config/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/core/infra/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/core/localization/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/core/services/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/design/GlobalDesign.global.tsx",
+          "content": "// TODO: Define global design tokens and styles here.\n"
+        },
+        {
+          "path": "src/design/tailwind.config.ts",
+          "content": "// TODO: Define optional Tailwind mappings here when the project uses Tailwind.\n"
+        },
+        {
+          "path": "src/managers/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/panels/base/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/panels/layered/.gitkeep",
+          "content": ""
+        }
+      ],
+      "docs_copy": [
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_SECTION_CORE_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_SECTION_NODEJS_NEXTJS_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_LAYER_NODEJS_NEXTJS_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/review/REVIEW_SCORING_GUIDE_PANEL_SECTION_NODEJS_NEXTJS_V1.md",
+          "destination": "project-rules/review",
+          "mode": "file"
+        }
+      ],
+      "framework_init": [
+        "npx",
+        "--yes",
+        "create-next-app@latest",
+        "{project_name}",
+        "--ts",
+        "--app",
+        "--src-dir",
+        "--eslint",
+        "--use-npm",
+        "--yes",
+        "--disable-git"
+      ]
+    },
+    "wxt-browser-extension": {
+      "scaffold_dirs": [
+        "src/app/navigation",
+        "src/app/panel_layer",
+        "src/app/shell",
+        "src/core/config",
+        "src/core/infra",
+        "src/core/localization",
+        "src/core/services",
+        "src/design",
+        "src/managers",
+        "src/panels/base",
+        "src/panels/layered"
+      ],
+      "scaffold_files": [
+        {
+          "path": ".env",
+          "content": ""
+        },
+        {
+          "path": ".env.publish",
+          "content": ""
+        },
+        {
+          "path": "web-ext.config.ts",
+          "content": "import { defineWebExtConfig } from 'wxt';\n\nexport default defineWebExtConfig({\n});\n"
+        },
+        {
+          "path": "src/app.config.ts",
+          "content": "import { defineAppConfig } from '#imports';\n\nexport default defineAppConfig({\n});\n"
+        },
+        {
+          "path": "src/app/navigation/AppNavigator.ts",
+          "content": "export type AppRouteIntent = {\n    PanelId: string;\n    Payload?: unknown;\n};\n\nexport class AppNavigator\n{\n    public Navigate(intent: AppRouteIntent): void\n    {\n        void intent;\n    }\n}\n"
+        },
+        {
+          "path": "src/app/panel_layer/PanelLayerHost.tsx",
+          "content": "import type { PropsWithChildren } from 'react';\n\nexport function PanelLayerHost(props: PropsWithChildren)\n{\n    return <>{props.children}</>;\n}\n"
+        },
+        {
+          "path": "src/app/shell/AppShell.tsx",
+          "content": "import type { PropsWithChildren } from 'react';\n\nexport function AppShell(props: PropsWithChildren)\n{\n    return <>{props.children}</>;\n}\n"
+        },
+        {
+          "path": "src/core/config/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/core/infra/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/core/localization/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/core/services/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/design/GlobalDesign.global.tsx",
+          "content": "// TODO: Define global design tokens and styles here.\n"
+        },
+        {
+          "path": "src/managers/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/panels/base/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/panels/layered/.gitkeep",
+          "content": ""
+        }
+      ],
+      "docs_copy": [
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_SECTION_CORE_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_SECTION_WXT_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_LAYER_WXT_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/review/REVIEW_SCORING_GUIDE_PANEL_SECTION_WXT_V1.md",
+          "destination": "project-rules/review",
+          "mode": "file"
+        }
+      ],
+      "framework_init": [
+        "npx",
+        "--yes",
+        "wxt@latest",
+        "init",
+        "{project_name}",
+        "--template",
+        "react",
+        "--pm",
+        "npm"
+      ]
+    },
+    "electron-desktop": {
+      "scaffold_dirs": [
+        "src/app/desktop",
+        "src/app/frontend/navigation",
+        "src/app/frontend/panel_layer",
+        "src/app/frontend/shell",
+        "src/core/config",
+        "src/core/infra",
+        "src/core/localization",
+        "src/core/services",
+        "src/design",
+        "src/managers",
+        "src/panels/base",
+        "src/panels/layered"
+      ],
+      "scaffold_files": [
+        {
+          "path": "src/main.ts",
+          "content": "// TODO: Wire the Electron desktop entry here.\n"
+        },
+        {
+          "path": "src/preload.ts",
+          "content": "// TODO: Expose a minimal preload bridge here.\n"
+        },
+        {
+          "path": "src/index.html",
+          "content": "<!doctype html>\n<html>\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Electron App</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n"
+        },
+        {
+          "path": "src/app/desktop/createMainWindow.ts",
+          "content": "// TODO: Create the BrowserWindow here.\n"
+        },
+        {
+          "path": "src/app/frontend/main.tsx",
+          "content": "import { createRoot } from 'react-dom/client';\nimport { App } from './App';\n\nconst RootContainer = document.getElementById('root');\n\nif (RootContainer == null)\n{\n    throw new Error('Missing #root container for the Electron frontend.');\n}\n\nconst Root = createRoot(RootContainer);\n\nRoot.render(\n    <App />,\n);\n"
+        },
+        {
+          "path": "src/app/frontend/App.tsx",
+          "content": "import { AppShell } from './shell/AppShell';\n\nexport function App()\n{\n    return <AppShell />;\n}\n"
+        },
+        {
+          "path": "src/app/frontend/navigation/AppNavigator.ts",
+          "content": "export type AppRouteIntent = {\n    PanelId: string;\n    Payload?: unknown;\n};\n\nexport class AppNavigator\n{\n    public Navigate(intent: AppRouteIntent): void\n    {\n        void intent;\n    }\n}\n"
+        },
+        {
+          "path": "src/app/frontend/panel_layer/PanelLayerHost.tsx",
+          "content": "import type { PropsWithChildren } from 'react';\n\nexport function PanelLayerHost(props: PropsWithChildren)\n{\n    return <>{props.children}</>;\n}\n"
+        },
+        {
+          "path": "src/app/frontend/shell/AppShell.tsx",
+          "content": "export function AppShell()\n{\n    return (\n        <main>\n            <h1>AppShell</h1>\n        </main>\n    );\n}\n"
+        },
+        {
+          "path": "src/core/config/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/core/infra/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/core/localization/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/core/services/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/design/GlobalDesign.global.tsx",
+          "content": "// TODO: Define global design tokens and styles here.\n"
+        },
+        {
+          "path": "src/managers/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/panels/base/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "src/panels/layered/.gitkeep",
+          "content": ""
+        }
+      ],
+      "docs_copy": [
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_SECTION_CORE_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_SECTION_ELECTRON_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_LAYER_ELECTRON_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/review/REVIEW_SCORING_GUIDE_PANEL_SECTION_ELECTRON_V1.md",
+          "destination": "project-rules/review",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/platform/ELECTRON_PLATFORM_PROFILE_DESKTOP_V1.md",
+          "destination": "project-rules/platform",
+          "mode": "file"
+        }
+      ],
+      "framework_init": [
+        "npx",
+        "--yes",
+        "create-electron-app@latest",
+        "{project_name}",
+        "--template=webpack-typescript"
+      ]
+    },
+    "flutter-desktop": {
+      "scaffold_dirs": [
+        "lib/app/navigation",
+        "lib/app/panel_layer",
+        "lib/app/router",
+        "lib/app/shell",
+        "lib/core/config",
+        "lib/core/infra",
+        "lib/core/localization",
+        "lib/core/services",
+        "lib/design",
+        "lib/managers",
+        "lib/panels/base",
+        "lib/panels/layered"
+      ],
+      "scaffold_files": [
+        {
+          "path": "lib/main.dart",
+          "content": "import 'package:flutter/widgets.dart';\n\nimport 'app/shell/app_shell.dart';\n\nvoid main() {\n  runApp(const AppShell());\n}\n"
+        },
+        {
+          "path": "lib/app/navigation/app_navigator.dart",
+          "content": "class AppNavigator {\n  void navigate(String panelId, {Object? payload}) {\n    if (payload != null) {\n      payload;\n    }\n  }\n}\n"
+        },
+        {
+          "path": "lib/app/panel_layer/panel_layer_host.dart",
+          "content": "import 'package:flutter/widgets.dart';\n\nclass PanelLayerHost extends StatelessWidget {\n  const PanelLayerHost({super.key, required this.child});\n\n  final Widget child;\n\n  @override\n  Widget build(BuildContext context) {\n    return child;\n  }\n}\n"
+        },
+        {
+          "path": "lib/app/router/app_router.dart",
+          "content": "// TODO: Define the app router here.\n"
+        },
+        {
+          "path": "lib/app/shell/app_shell.dart",
+          "content": "import 'package:flutter/material.dart';\n\nclass AppShell extends StatelessWidget {\n  const AppShell({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        body: Center(\n          child: Text('Panel-Section bootstrap shell.'),\n        ),\n      ),\n    );\n  }\n}\n"
+        },
+        {
+          "path": "lib/core/config/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "lib/core/infra/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "lib/core/localization/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "lib/core/services/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "lib/design/global_design.dart",
+          "content": "// TODO: Define global design tokens and theme helpers here.\n"
+        },
+        {
+          "path": "lib/managers/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "lib/panels/base/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "lib/panels/layered/.gitkeep",
+          "content": ""
+        }
+      ],
+      "docs_copy": [
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_SECTION_CORE_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_SECTION_FLUTTER_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_LAYER_FLUTTER_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/review/REVIEW_SCORING_GUIDE_PANEL_SECTION_FLUTTER_V1.md",
+          "destination": "project-rules/review",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/platform/FLUTTER_PLATFORM_PROFILE_DESKTOP_V2.md",
+          "destination": "project-rules/platform",
+          "mode": "file"
+        }
+      ],
+      "framework_init": [
+        "flutter",
+        "create",
+        "{project_name}",
+        "--platforms=linux,windows"
+      ]
+    },
+    "flutter-mobile": {
+      "scaffold_dirs": [
+        "lib/app/navigation",
+        "lib/app/panel_layer",
+        "lib/app/router",
+        "lib/app/shell",
+        "lib/core/config",
+        "lib/core/infra",
+        "lib/core/localization",
+        "lib/core/services",
+        "lib/design",
+        "lib/managers",
+        "lib/panels/base",
+        "lib/panels/layered"
+      ],
+      "scaffold_files": [
+        {
+          "path": "lib/main.dart",
+          "content": "import 'package:flutter/widgets.dart';\n\nimport 'app/shell/app_shell.dart';\n\nvoid main() {\n  runApp(const AppShell());\n}\n"
+        },
+        {
+          "path": "lib/app/navigation/app_navigator.dart",
+          "content": "class AppNavigator {\n  void navigate(String panelId, {Object? payload}) {\n    if (payload != null) {\n      payload;\n    }\n  }\n}\n"
+        },
+        {
+          "path": "lib/app/panel_layer/panel_layer_host.dart",
+          "content": "import 'package:flutter/widgets.dart';\n\nclass PanelLayerHost extends StatelessWidget {\n  const PanelLayerHost({super.key, required this.child});\n\n  final Widget child;\n\n  @override\n  Widget build(BuildContext context) {\n    return child;\n  }\n}\n"
+        },
+        {
+          "path": "lib/app/router/app_router.dart",
+          "content": "// TODO: Define the app router here.\n"
+        },
+        {
+          "path": "lib/app/shell/app_shell.dart",
+          "content": "import 'package:flutter/material.dart';\n\nclass AppShell extends StatelessWidget {\n  const AppShell({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        body: Center(\n          child: Text('Panel-Section bootstrap shell.'),\n        ),\n      ),\n    );\n  }\n}\n"
+        },
+        {
+          "path": "lib/core/config/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "lib/core/infra/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "lib/core/localization/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "lib/core/services/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "lib/design/global_design.dart",
+          "content": "// TODO: Define global design tokens and theme helpers here.\n"
+        },
+        {
+          "path": "lib/managers/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "lib/panels/base/.gitkeep",
+          "content": ""
+        },
+        {
+          "path": "lib/panels/layered/.gitkeep",
+          "content": ""
+        }
+      ],
+      "docs_copy": [
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_SECTION_CORE_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_SECTION_FLUTTER_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/architecture/ARCHITECTURE_RULES_PANEL_LAYER_FLUTTER_V1.md",
+          "destination": "project-rules/architecture",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/review/REVIEW_SCORING_GUIDE_PANEL_SECTION_FLUTTER_V1.md",
+          "destination": "project-rules/review",
+          "mode": "file"
+        },
+        {
+          "path": "AgentWorks/docs/project-rules/platform/FLUTTER_PLATFORM_PROFILE_MOBILE_V2.md",
+          "destination": "project-rules/platform",
+          "mode": "file"
+        }
+      ],
+      "framework_init": [
+        "flutter",
+        "create",
+        "{project_name}",
+        "--platforms=android,ios"
+      ]
+    }
+  }
+}
