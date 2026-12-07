@@ -58,8 +58,6 @@
 WorkDocs/
   WORKDOCS_GUIDELINES.md
   README.md
-  create_workdoc.py
-  query_workdocs.py
   tags/
     README.md
   cooperation/
@@ -72,13 +70,10 @@ WorkDocs/
 규칙:
 
 - `WORKDOCS_GUIDELINES.md`는 현재 운영 기준 문서다.
-- `README.md`는 에이전트용 빠른 시작 안내 문서다.
-- `create_workdoc.py`는 작업 루트와 첫 TODO를 생성하는 보조 스크립트다.
+- `README.md`는 에이전트용 빠른 시작 안내 문서다. 작업을 찾는 방법, 새 작업을 만드는 순서, TODO를 더하는 순서가 있다.
 - `tags/`는 태그 사전이다.
-- `query_workdocs.py`는 선택이지만 권장한다.
-- 조회 스크립트는 작업 루트의 `Meta.md`와 `tags/README.md`를 기준으로 태그별 작업 조회를 할 수 있어야 한다.
-- 조회 도구는 문서를 수정하지 않고 읽기 전용으로 동작해야 한다.
-- `templates/`는 부트스트랩용 시작 템플릿이다.
+- 작업 조회는 작업 루트의 `Meta.md`와 `tags/README.md`를 읽고 검색해서 한다.
+- `templates/`는 새 작업 루트와 TODO 폴더를 만들 때 쓰는 시작 템플릿이다. 새 작업은 이것을 복사해서 만든다.
 - 기존 가이드나 레거시 문서는 남겨둘 수 있지만, 새 작업은 이 문서를 기준으로 한다.
 
 ---
@@ -144,7 +139,7 @@ Status: in_progress
 - `Origin`은 관련 원작업이 있을 때만 적는다.
 - 한 작업은 여러 태그를 가질 수 있다.
 - `Tags`에 적는 태그 이름은 반드시 `tags/README.md`에 정의된 표준 태그와 동일해야 한다.
-- 메타 정보는 도구가 파싱할 수 있도록 `Key: Value` 형식을 유지한다.
+- 메타 정보는 검색으로 찾을 수 있도록 `Key: Value` 형식을 유지한다.
 
 ### 5.2 README.md
 
@@ -326,6 +321,10 @@ LastCommit:
 규칙:
 
 - 최신 리뷰 상태만 적는다.
+- `Status`는 다음 셋 가운데 하나로 적는다.
+  - `not_started`: 아직 리뷰를 시작하지 않았다.
+  - `in_review`: 리뷰 중이거나, 리뷰에서 나온 후속 작업이 남아 있다.
+  - `passed`: 리뷰가 끝났고 남은 후속 작업이 없다 (`OpenReviewActions: 0`).
 - 커밋 가능 여부는 `ReadyToCommit`으로 명시한다.
 - 남은 리뷰 후속 작업 수는 `OpenReviewActions`에 적는다.
 - 커밋이 생성된 뒤에는 마지막 커밋 정보를 `LastCommit` 블록에 기록한다.
@@ -368,7 +367,7 @@ tags/
   README.md
 ```
 
-부트스트랩 직후에는 실제 프로젝트 태그가 없을 수 있다.
+프로젝트를 막 시작했을 때는 실제 프로젝트 태그가 없을 수 있다.
 실제 작업 루트를 만들기 전에 `tags/README.md`에 프로젝트 태그를 하나 이상 정의한다.
 
 태그 문서 예시:
@@ -378,8 +377,13 @@ tags/
 
 ## auth
 DisplayName: 인증
-Aliases: login, session
-Description: 로그인, 세션 갱신, 토큰, 권한 확인과 관련된 작업
+Aliases: login
+Description: 로그인, 토큰, 권한 확인과 관련된 작업
+
+## session
+DisplayName: 세션
+Aliases: session-refresh
+Description: 세션 유지와 갱신과 관련된 작업
 
 ## editor
 DisplayName: 에디터
@@ -393,7 +397,7 @@ Description: 편집 화면, 선택 상태, 편집 명령, 미리보기 동작과
 - 태그가 많지 않은 동안은 단일 문서로 유지한다.
 - 태그가 과도하게 많아지거나 설명이 길어질 때만 개별 파일로 승격을 검토한다.
 - 실제 작업 루트의 `Meta.md`에서 사용하는 태그는 이 문서의 표준 태그와 동일해야 한다.
-- 추후 `query_workdocs.py` 같은 루트 조회 스크립트는 이 표준 태그를 기준으로 작업 목록을 조회할 수 있다.
+- 작업 목록은 이 표준 태그로 각 `Meta.md`의 `Tags` 줄을 검색해서 조회한다.
 - 태그 문서에 작업 목록을 수동으로 관리하지 않는다.
 - 실제 연결 관계는 각 작업 루트의 `Meta.md`가 담당한다.
 
@@ -405,7 +409,7 @@ Description: 편집 화면, 선택 상태, 편집 명령, 미리보기 동작과
 
 1. 작업 루트를 만든다.
 2. `Meta.md`, `README.md`, `TODO.md`를 만든다.
-3. 작업 루트 아래에 필요한 `TODO_*` 폴더를 만든다.
+3. 작업 루트 아래에 필요한 `TODO_*` 폴더를 만든다. 만드는 순서는 WorkDocs 루트의 `README.md` 3절(첫 TODO)과 4절(다음 TODO)에 있다.
 4. TODO 작업 중에는 `Checklist.md`와 `Task.md`를 최신화한다.
 5. TODO가 끝났다고 판단되면 `review/`를 시작한다.
 6. 리뷰 결과 수정이 생기면 같은 TODO의 `Checklist.md`에 `Review Follow-ups`로 반영한다.
@@ -417,7 +421,7 @@ Description: 편집 화면, 선택 상태, 편집 명령, 미리보기 동작과
 
 - 리뷰는 여러 라운드 반복될 수 있다.
 - 리뷰 실패는 새 TODO를 만드는 신호가 아니라, 보통 같은 TODO 안에서 추가 수정하는 신호다.
-- 다만 리뷰 결과가 본래 범위를 넘어서는 독립 작업이 되면 새 TODO를 만든다.
+- 다만 리뷰 결과가 본래 범위를 넘어서는 독립 작업이 되면 새 TODO를 만든다. 만드는 순서는 WorkDocs 루트의 `README.md` 4절에 있다.
 
 ---
 
@@ -430,23 +434,9 @@ Description: 편집 화면, 선택 상태, 편집 명령, 미리보기 동작과
 2. 상위 분류를 고른다.
    - 개선/협업성 작업이면 `cooperation/`
    - 버그 수정 작업이면 `bugfix/`
-3. 기본적으로 `create_workdoc.py`로 작업 루트와 첫 TODO를 생성한다.
-
-예시:
-
-```bash
-python3 create_workdoc.py bugfix BUG_5001_LoginSessionRefresh \
-  --title "Login Session Refresh Fix" \
-  --tags auth,session \
-  --todo ReproAndCause
-```
-
-4. 스크립트를 쓸 수 없을 때만 작업 루트를 직접 만든다.
-   - 부트스트랩 템플릿이 있으면 `templates/work-root/`를 복사해서 시작할 수 있다.
-5. 작업 루트에 `Meta.md`, `README.md`, `TODO.md`를 만든다.
-6. 첫 번째 `TODO_01_*` 폴더를 만든다.
-   - 부트스트랩 템플릿이 있으면 `templates/todo/`를 복사해서 시작할 수 있다.
-7. TODO 안에 `Checklist.md`, `Task.md`, `review/README.md`를 만든다.
+3. `templates/work-root/`를 복사해 작업 루트를 만든다. 작업 루트에 `Meta.md`, `README.md`, `TODO.md`가 생긴다.
+4. 그 안에 `templates/todo/`를 복사해 첫 번째 `TODO_01_*` 폴더를 만든다. TODO 안에 `Checklist.md`, `Task.md`, `review/README.md`가 생긴다.
+5. 복사한 파일에서 템플릿의 자리표시를 실제 값으로 바꾼다. 바꿀 자리표시와 확인할 것은 WorkDocs 루트의 `README.md` 3절에 있다.
 
 최소 예시:
 
@@ -477,7 +467,6 @@ bugfix/
 - `README.md`나 `Task.md`만으로 완료 판정을 하지 않는다.
 - 태그를 TODO 단위로 난발하지 않는다.
 - 태그 사전 파일에 실제 작업 목록을 수동으로 적지 않는다.
-- 조회 도구가 문서를 수정하게 만들지 않는다.
 
 ---
 

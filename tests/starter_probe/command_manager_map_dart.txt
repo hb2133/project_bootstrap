@@ -1,0 +1,8 @@
+// The list with one command Manager registered, the way an app would write it. Replaces the list of the starter code in the probe,
+// because the Manager the starter code registers (ScreenCommandManager) needs Flutter.
+import 'package:{project_name}/managers/command/command_manager.dart';
+import 'package:{project_name}/managers/command/echo_command_manager/echo_command_manager.dart';
+
+final Map<String, CommandManager> CommandManagerMap = <String, CommandManager>{
+  'EchoCommandManager': EchoCommandManager.Instance,
+};

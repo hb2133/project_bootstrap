@@ -1,0 +1,84 @@
+// Runs the CSV side of the TypeScript starter code and prints what it did as JSON.
+// tests/starter_code.test.ts copies this into a scaffolded project as probe_csv.ts, for the project types that have the parser.
+import { ParseCsv, ParseCsvRecords } from '@/core/services/CsvParser';
+import { DataTableManager } from '@/managers/data/DataTableManager';
+import type { DataTableRecord } from '@/managers/data/DataTableRecord';
+import { DataTableRow } from '@/managers/data/DataTableRow';
+
+const Results: Record<string, unknown> = {};
+
+function Attempt(Work: () => unknown): unknown
+{
+    try
+    {
+        return Work();
+    }
+    catch (Problem)
+    {
+        return `ERROR ${Problem instanceof Error ? Problem.message : String(Problem)}`;
+    }
+}
+
+// Parser
+Results['csv.basic'] = Attempt(() => ParseCsv('a,b\n1,2\n'));
+Results['csv.noTrailingNewline'] = Attempt(() => ParseCsv('a,b\n1,2'));
+Results['csv.crlf'] = Attempt(() => ParseCsv('a,b\r\n1,2\r\n'));
+Results['csv.loneCr'] = Attempt(() => ParseCsv('a,b\r1,2\r'));
+Results['csv.bom'] = Attempt(() => ParseCsv('﻿a,b\n1,2'));
+Results['csv.sameTable'] = [['a', 'b'], ['1', '2']];
+Results['csv.quoted'] = Attempt(() => ParseCsv('"a,1","say ""hi""","two\nlines"\n'));
+Results['csv.quotedCrlfInside'] = Attempt(() => ParseCsv('"x\r\ny",z\r\n'));
+Results['csv.emptyCells'] = Attempt(() => ParseCsv('a,,c\n,,\n"",x\n'));
+Results['csv.blankLines'] = Attempt(() => ParseCsv('a\n\n\nb\n'));
+Results['csv.empty'] = Attempt(() => ParseCsv(''));
+Results['csv.spaces'] = Attempt(() => ParseCsv(' a , b \n'));
+Results['csv.error.unclosed'] = Attempt(() => ParseCsv('a\n"b'));
+Results['csv.error.afterQuote'] = Attempt(() => ParseCsv('"a"b\n'));
+Results['csv.error.middleQuote'] = Attempt(() => ParseCsv('a"b\n'));
+Results['csv.error.lineCount'] = Attempt(() => ParseCsv('"a\nb"\nc"d'));
+
+Results['records.basic'] = Attempt(() => ParseCsvRecords('Id, Name \n1,One\n2\n'));
+Results['records.headerOnly'] = Attempt(() => ParseCsvRecords('Id,Name\n'));
+Results['records.empty'] = Attempt(() => ParseCsvRecords(''));
+Results['records.error.tooMany'] = Attempt(() => ParseCsvRecords('Id\n1,2\n'));
+Results['records.error.duplicate'] = Attempt(() => ParseCsvRecords('Id,Id\n'));
+Results['records.error.noName'] = Attempt(() => ParseCsvRecords('Id,,X\n'));
+
+// A table whose source is CSV text
+class FruitRow extends DataTableRow
+{
+    public readonly Name: string;
+    public readonly Price: number;
+    public readonly IsSeasonal: boolean;
+    public readonly Note: string | null;
+
+    public constructor(Source: DataTableRecord)
+    {
+        super(Source.ReadText('Id'));
+        this.Name = Source.ReadText('Name');
+        this.Price = Source.ReadNumber('Price');
+        this.IsSeasonal = Source.ReadFlag('IsSeasonal');
+        this.Note = Source.ReadOptionalText('Note');
+    }
+
+    public Describe(): Record<string, unknown>
+    {
+        return { Key: this.Key, Name: this.Name, Price: String(this.Price), IsSeasonal: this.IsSeasonal, Note: this.Note };
+    }
+}
+
+const FruitsCsv = 'Id,Name,Price,IsSeasonal,Note\r\napple,"Apple, red",1200,true,\r\npear,"Pear ""Shingo""",2500.5,0,"two\nlines"\r\n';
+
+class CsvFruitManager extends DataTableManager<FruitRow>
+{
+    protected readonly TableName = 'fruits';
+
+    protected ReadRows(): FruitRow[]
+    {
+        return this.RecordsFrom(ParseCsvRecords(FruitsCsv)).map((Source) => new FruitRow(Source));
+    }
+}
+
+Results['table.csv.rows'] = Attempt(() => CsvFruitManager.GetInstance().Table.Rows.map((Row) => Row.Describe()));
+
+console.log(JSON.stringify(Results));

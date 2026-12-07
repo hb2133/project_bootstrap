@@ -1,0 +1,203 @@
+// Runs the TypeScript starter code and prints what it did as JSON.
+// tests/starter_code.test.ts copies this into a scaffolded project as probe.ts and compares the output with the Dart probe's.
+// It uses no CSV parser, so it runs in every TypeScript project type. The parser and CSV tables are in probe_ts_csv.txt.
+import { DataTable } from '@/managers/data/DataTable';
+import { DataTableManager } from '@/managers/data/DataTableManager';
+import { DataTableRecord } from '@/managers/data/DataTableRecord';
+import { DataTableRow } from '@/managers/data/DataTableRow';
+import { JsonDataManager } from '@/managers/data/JsonDataManager';
+import { Manager } from '@/managers/Manager';
+import { ManagerType } from '@/managers/ManagerTypes';
+
+const Results: Record<string, unknown> = {};
+
+function Attempt(Work: () => unknown): unknown
+{
+    try
+    {
+        return Work();
+    }
+    catch (Problem)
+    {
+        return `ERROR ${Problem instanceof Error ? Problem.message : String(Problem)}`;
+    }
+}
+
+// Tables
+function Show(Value: number | null): string | null
+{
+    return Value == null ? null : String(Value);
+}
+
+class FruitRow extends DataTableRow
+{
+    public readonly Name: string;
+    public readonly Price: number;
+    public readonly IsSeasonal: boolean;
+    public readonly Note: string | null;
+
+    public constructor(Source: DataTableRecord)
+    {
+        super(Source.ReadText('Id'));
+        this.Name = Source.ReadText('Name');
+        this.Price = Source.ReadNumber('Price');
+        this.IsSeasonal = Source.ReadFlag('IsSeasonal');
+        this.Note = Source.ReadOptionalText('Note');
+    }
+
+    public Describe(): Record<string, unknown>
+    {
+        return { Key: this.Key, Name: this.Name, Price: Show(this.Price), IsSeasonal: this.IsSeasonal, Note: this.Note };
+    }
+}
+
+const FruitsJson: unknown = [
+    { Id: 'apple', Name: 'Apple, red', Price: 1200, IsSeasonal: true },
+    { Id: 'pear', Name: 'Pear "Shingo"', Price: 2500.5, IsSeasonal: false, Note: 'two\nlines' },
+];
+
+// A table whose source is a JSON list.
+class JsonFruitManager extends DataTableManager<FruitRow>
+{
+    public ReadCount = 0;
+    public Source: unknown = FruitsJson;
+
+    protected readonly TableName = 'fruits';
+
+    protected ReadRows(): FruitRow[]
+    {
+        this.ReadCount += 1;
+
+        return this.RecordsFrom(this.Source).map((Source) => new FruitRow(Source));
+    }
+}
+
+const JsonFruits = JsonFruitManager.GetInstance();
+
+Results['manager.readBeforeUse'] = JsonFruits.ReadCount;
+Results['table.json.rows'] = Attempt(() => JsonFruits.Table.Rows.map((Row) => Row.Describe()));
+Results['table.name'] = JsonFruits.Table.Name;
+Results['table.keys'] = JsonFruits.Table.Keys;
+Results['table.has'] = [JsonFruits.Table.Has('apple'), JsonFruits.Table.Has('melon'), JsonFruits.Table.Has('toString')];
+Results['table.find'] = [JsonFruits.Table.Find('pear')?.Name ?? null, JsonFruits.Table.Find('melon')?.Name ?? null];
+Results['table.get.missing'] = Attempt(() => JsonFruits.Table.Get('melon'));
+Results['manager.type'] = JsonFruits.Type;
+Results['manager.typeIsReferenceData'] = JsonFruits.Type === ManagerType.ReferenceData;
+Results['manager.isManager'] = JsonFruits instanceof Manager;
+Results['manager.readOnce'] = JsonFruits.ReadCount;
+Results['manager.singleton'] = [
+    JsonFruitManager.GetInstance() === JsonFruits,
+    (JsonFruits as unknown) !== (new JsonFruitManager() as unknown),
+    JsonFruits instanceof JsonFruitManager,
+];
+
+const BrokenTable = new JsonFruitManager();
+
+BrokenTable.Source = {};
+Results['table.error.notList'] = Attempt(() => BrokenTable.Table);
+BrokenTable.Source = [1];
+Results['table.error.notObject'] = Attempt(() => BrokenTable.Table);
+BrokenTable.Source = [{ Id: 'apple', Name: 'A', Price: 1, IsSeasonal: 1 }, { Id: 'apple', Name: 'B', Price: 2, IsSeasonal: 0 }];
+Results['table.error.duplicateKey'] = Attempt(() => BrokenTable.Table);
+BrokenTable.Source = [{ Id: 'apple', Name: 'A', Price: 1, IsSeasonal: 1 }, { Id: 'pear', Name: 'B', Price: '12a', IsSeasonal: 0 }];
+Results['row.error.rowNumber'] = Attempt(() => BrokenTable.Table);
+BrokenTable.Source = [{ Name: 'A', Price: 1, IsSeasonal: 1 }];
+Results['row.error.missingKey'] = Attempt(() => BrokenTable.Table);
+// A failed read keeps nothing, so the next use reads again.
+BrokenTable.Source = FruitsJson;
+Results['manager.readsAgainAfterFailure'] = Attempt(() => BrokenTable.Table.Keys);
+
+// Columns, one value at a time
+function Loose(Value: unknown, RowNumber = 1): DataTableRecord
+{
+    return new DataTableRecord('loose', RowNumber, Value === undefined ? {} : { Value });
+}
+
+const NumberTexts = ['1.', '.5', '1e3', ' 42 ', '-7', '+3', '0x10', '1,000', 'abc', 'Infinity'];
+
+Results['row.numbers'] = NumberTexts.map((Text) => Attempt(() => Show(Loose(Text).ReadNumber('Value'))));
+Results['row.numbers.typed'] = [5, 0.25, true].map((Value) => Attempt(() => Show(Loose(Value).ReadNumber('Value'))));
+Results['row.flags'] = ['TRUE', ' false ', '1', '0', 'no'].map((Text) => Attempt(() => Loose(Text).ReadFlag('Value')));
+Results['row.flags.typed'] = [true, 0, 2].map((Value) => Attempt(() => Loose(Value).ReadFlag('Value')));
+Results['row.text.typed'] = [12, false, [1]].map((Value) => Attempt(() => Loose(Value).ReadText('Value')));
+Results['row.text.keepsSpaces'] = Attempt(() => Loose(' a ').ReadText('Value'));
+Results['row.optional.missing'] = [
+    Attempt(() => Loose(undefined).ReadOptionalText('Value')),
+    Attempt(() => Show(Loose(undefined).ReadOptionalNumber('Value'))),
+    Attempt(() => Loose(undefined).ReadOptionalFlag('Value')),
+];
+Results['row.optional.blank'] = [
+    Attempt(() => Loose('  ').ReadOptionalText('Value')),
+    Attempt(() => Show(Loose('').ReadOptionalNumber('Value'))),
+    Attempt(() => Loose(null).ReadOptionalFlag('Value')),
+];
+Results['row.required.missing'] = [
+    Attempt(() => Loose(undefined).ReadText('Value')),
+    Attempt(() => Show(Loose(undefined, 7).ReadNumber('Value'))),
+    Attempt(() => Loose(' ').ReadFlag('Value')),
+];
+
+class KeyRow extends DataTableRow
+{
+    public constructor(Key: string)
+    {
+        super(Key);
+    }
+}
+
+Results['table.error.duplicateKeyDirect'] = Attempt(() => new DataTable('loose', [new KeyRow('row'), new KeyRow('row')]));
+
+// JSON data: one key holds a group of values
+type DropItem = { ItemId: string; Rate: number };
+type DropInfo = { Items: DropItem[]; Gold: number[]; Note?: string };
+
+const DropsJson: Record<string, DropInfo> = {
+    drop_basic: { Items: [{ ItemId: 'seed', Rate: 0.5 }], Gold: [1, 5] },
+    drop_rare: { Items: [{ ItemId: 'gem', Rate: 0.05 }, { ItemId: 'seed', Rate: 1 }], Gold: [10, 50], Note: 'boss' },
+};
+
+class DropDataManager extends JsonDataManager<DropInfo>
+{
+    public ReadCount = 0;
+    public Source: unknown = DropsJson;
+
+    protected readonly DataName = 'drops';
+
+    protected ReadSource(): Record<string, DropInfo>
+    {
+        this.ReadCount += 1;
+
+        return this.Source as Record<string, DropInfo>;
+    }
+}
+
+function DescribeDrop(Drop: DropInfo): Record<string, unknown>
+{
+    return {
+        Items: Drop.Items.map((Item) => `${Item.ItemId}:${Show(Item.Rate)}`),
+        Gold: Drop.Gold.map((Amount) => Show(Amount)),
+        Note: Drop.Note ?? null,
+    };
+}
+
+const Drops = DropDataManager.GetInstance();
+
+Results['json.readBeforeUse'] = Drops.ReadCount;
+Results['json.keys'] = Attempt(() => Drops.Keys);
+Results['json.has'] = [Drops.Has('drop_basic'), Drops.Has('drop_none'), Drops.Has('toString')];
+Results['json.get'] = Attempt(() => DescribeDrop(Drops.Get('drop_rare')));
+Results['json.find'] = [Drops.Find('drop_basic')?.Gold.length ?? null, Drops.Find('drop_none')?.Gold.length ?? null];
+Results['json.get.missing'] = Attempt(() => Drops.Get('drop_none'));
+Results['json.type'] = Drops.Type;
+Results['json.isManager'] = Drops instanceof Manager;
+Results['json.readOnce'] = Drops.ReadCount;
+Results['json.singleton'] = [DropDataManager.GetInstance() === Drops, (Drops as unknown) !== (JsonFruits as unknown)];
+
+const BrokenDrops = new DropDataManager();
+
+BrokenDrops.Source = [1, 2];
+Results['json.error.notObject'] = Attempt(() => BrokenDrops.Keys);
+BrokenDrops.Source = DropsJson;
+Results['json.readsAgainAfterFailure'] = Attempt(() => BrokenDrops.Keys);
+
+console.log(JSON.stringify(Results));

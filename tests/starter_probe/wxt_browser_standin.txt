@@ -1,0 +1,60 @@
+// A stand-in for 'wxt/browser' in the probe: the two message functions the process bridge uses, kept in memory.
+// tests/starter_code.test.ts copies this into a scaffolded project as wxt_browser.ts and points 'wxt/browser' at it.
+// It behaves like the browser where the bridge depends on it: every listener sees a copy of the message, the first answer wins,
+// a message nobody answers resolves to undefined, and a message with no listener at all is an error.
+type MessageSender = { url?: string };
+type MessageListener = (Message: unknown, Sender: MessageSender, SendResponse: (Response?: unknown) => void) => unknown;
+
+const Listeners = new Set<MessageListener>();
+const CopyOf = (Value: unknown): unknown => (Value === undefined ? undefined : JSON.parse(JSON.stringify(Value)));
+
+// The page the next message comes from. The probe changes it to act as a content script inside a web page.
+export const StandIn = { SenderUrl: 'chrome-extension://probe/popup.html' };
+
+export const browser = {
+    runtime: {
+        onMessage: {
+            addListener: (Callback: MessageListener): void =>
+            {
+                Listeners.add(Callback);
+            },
+            removeListener: (Callback: MessageListener): void =>
+            {
+                Listeners.delete(Callback);
+            },
+        },
+        sendMessage: (Message: unknown): Promise<unknown> => new Promise((Resolve, Reject) =>
+        {
+            if (Listeners.size === 0)
+            {
+                Reject(new Error('Could not establish connection. Receiving end does not exist.'));
+
+                return;
+            }
+
+            let IsAnswered = false;
+            let Waiting = 0;
+            const Answer = (Response?: unknown): void =>
+            {
+                if (IsAnswered === false)
+                {
+                    IsAnswered = true;
+                    Resolve(CopyOf(Response));
+                }
+            };
+
+            for (const Callback of [...Listeners])
+            {
+                if (Callback(CopyOf(Message), { url: StandIn.SenderUrl }, Answer) === true)
+                {
+                    Waiting += 1;
+                }
+            }
+
+            if (Waiting === 0)
+            {
+                Answer(undefined);
+            }
+        }),
+    },
+};

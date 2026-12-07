@@ -1,0 +1,7 @@
+.Options__group { margin-top: 18px; }
+.Options__row { display: flex; align-items: center; gap: 16px; padding: 13px 16px; cursor: pointer; }
+.Options__row + .Options__row { box-shadow: 0 -1px 0 var(--line); }
+.Options__text { flex: 1; min-width: 0; }
+.Options__title { display: block; font-size: var(--text-md); font-weight: 600; letter-spacing: -.005em; }
+.Options__addons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.Options__addons .Options__row { box-shadow: var(--shadow-card); }

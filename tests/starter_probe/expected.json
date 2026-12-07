@@ -1,0 +1,275 @@
+{
+  "csv.basic": [
+    [
+      "a",
+      "b"
+    ],
+    [
+      "1",
+      "2"
+    ]
+  ],
+  "csv.noTrailingNewline": [
+    [
+      "a",
+      "b"
+    ],
+    [
+      "1",
+      "2"
+    ]
+  ],
+  "csv.crlf": [
+    [
+      "a",
+      "b"
+    ],
+    [
+      "1",
+      "2"
+    ]
+  ],
+  "csv.loneCr": [
+    [
+      "a",
+      "b"
+    ],
+    [
+      "1",
+      "2"
+    ]
+  ],
+  "csv.bom": [
+    [
+      "a",
+      "b"
+    ],
+    [
+      "1",
+      "2"
+    ]
+  ],
+  "csv.sameTable": [
+    [
+      "a",
+      "b"
+    ],
+    [
+      "1",
+      "2"
+    ]
+  ],
+  "csv.quoted": [
+    [
+      "a,1",
+      "say \"hi\"",
+      "two\nlines"
+    ]
+  ],
+  "csv.quotedCrlfInside": [
+    [
+      "x\r\ny",
+      "z"
+    ]
+  ],
+  "csv.emptyCells": [
+    [
+      "a",
+      "",
+      "c"
+    ],
+    [
+      "",
+      "x"
+    ]
+  ],
+  "csv.blankLines": [
+    [
+      "a"
+    ],
+    [
+      "b"
+    ]
+  ],
+  "csv.empty": [],
+  "csv.spaces": [
+    [
+      " a ",
+      " b "
+    ]
+  ],
+  "csv.error.unclosed": "ERROR Line 2: a quoted cell is never closed.",
+  "csv.error.afterQuote": "ERROR Line 1: text follows a closing quote.",
+  "csv.error.middleQuote": "ERROR Line 1: a quote appears in the middle of a cell that is not quoted.",
+  "csv.error.lineCount": "ERROR Line 3: a quote appears in the middle of a cell that is not quoted.",
+  "records.basic": [
+    {
+      "Id": "1",
+      "Name": "One"
+    },
+    {
+      "Id": "2",
+      "Name": ""
+    }
+  ],
+  "records.headerOnly": [],
+  "records.empty": [],
+  "records.error.tooMany": "ERROR Row 1: 2 cells for 1 columns.",
+  "records.error.duplicate": "ERROR Header: column 'Id' appears twice.",
+  "records.error.noName": "ERROR Header: column 2 has no name.",
+  "manager.readBeforeUse": 0,
+  "table.csv.rows": [
+    {
+      "Key": "apple",
+      "Name": "Apple, red",
+      "Price": "1200",
+      "IsSeasonal": true,
+      "Note": null
+    },
+    {
+      "Key": "pear",
+      "Name": "Pear \"Shingo\"",
+      "Price": "2500.5",
+      "IsSeasonal": false,
+      "Note": "two\nlines"
+    }
+  ],
+  "table.json.rows": [
+    {
+      "Key": "apple",
+      "Name": "Apple, red",
+      "Price": "1200",
+      "IsSeasonal": true,
+      "Note": null
+    },
+    {
+      "Key": "pear",
+      "Name": "Pear \"Shingo\"",
+      "Price": "2500.5",
+      "IsSeasonal": false,
+      "Note": "two\nlines"
+    }
+  ],
+  "table.name": "fruits",
+  "table.keys": [
+    "apple",
+    "pear"
+  ],
+  "table.has": [
+    true,
+    false,
+    false
+  ],
+  "table.find": [
+    "Pear \"Shingo\"",
+    null
+  ],
+  "table.get.missing": "ERROR Table 'fruits' has no row with the key 'melon'.",
+  "manager.type": "ReferenceData",
+  "manager.typeIsReferenceData": true,
+  "manager.isManager": true,
+  "manager.readOnce": 1,
+  "manager.singleton": [
+    true,
+    true,
+    true
+  ],
+  "table.error.notList": "ERROR Table 'fruits' is not a list of rows.",
+  "table.error.notObject": "ERROR Table 'fruits', row 1 is not an object.",
+  "table.error.duplicateKey": "ERROR Table 'fruits' has the key 'apple' twice.",
+  "row.error.rowNumber": "ERROR Table 'fruits', row 2, column 'Price' is not a number (\"12a\").",
+  "row.error.missingKey": "ERROR Table 'fruits', row 1, column 'Id' is empty.",
+  "manager.readsAgainAfterFailure": [
+    "apple",
+    "pear"
+  ],
+  "row.numbers": [
+    "1",
+    "0.5",
+    "1000",
+    "42",
+    "-7",
+    "3",
+    "ERROR Table 'loose', row 1, column 'Value' is not a number (\"0x10\").",
+    "ERROR Table 'loose', row 1, column 'Value' is not a number (\"1,000\").",
+    "ERROR Table 'loose', row 1, column 'Value' is not a number (\"abc\").",
+    "ERROR Table 'loose', row 1, column 'Value' is not a number (\"Infinity\")."
+  ],
+  "row.numbers.typed": [
+    "5",
+    "0.25",
+    "ERROR Table 'loose', row 1, column 'Value' is not a number (true)."
+  ],
+  "row.flags": [
+    true,
+    false,
+    true,
+    false,
+    "ERROR Table 'loose', row 1, column 'Value' is not true or false (\"no\")."
+  ],
+  "row.flags.typed": [
+    true,
+    false,
+    "ERROR Table 'loose', row 1, column 'Value' is not true or false (2)."
+  ],
+  "row.text.typed": [
+    "12",
+    "false",
+    "ERROR Table 'loose', row 1, column 'Value' is not text."
+  ],
+  "row.text.keepsSpaces": " a ",
+  "row.optional.missing": [
+    null,
+    null,
+    null
+  ],
+  "row.optional.blank": [
+    null,
+    null,
+    null
+  ],
+  "row.required.missing": [
+    "ERROR Table 'loose', row 1, column 'Value' is empty.",
+    "ERROR Table 'loose', row 7, column 'Value' is empty.",
+    "ERROR Table 'loose', row 1, column 'Value' is empty."
+  ],
+  "table.error.duplicateKeyDirect": "ERROR Table 'loose' has the key 'row' twice.",
+  "json.readBeforeUse": 0,
+  "json.keys": [
+    "drop_basic",
+    "drop_rare"
+  ],
+  "json.has": [
+    true,
+    false,
+    false
+  ],
+  "json.get": {
+    "Items": [
+      "gem:0.05",
+      "seed:1"
+    ],
+    "Gold": [
+      "10",
+      "50"
+    ],
+    "Note": "boss"
+  },
+  "json.find": [
+    2,
+    null
+  ],
+  "json.get.missing": "ERROR Data 'drops' has no entry with the key 'drop_none'.",
+  "json.type": "ReferenceData",
+  "json.isManager": true,
+  "json.readOnce": 1,
+  "json.singleton": [
+    true,
+    true
+  ],
+  "json.error.notObject": "ERROR Data 'drops' is not an object with one entry per key.",
+  "json.readsAgainAfterFailure": [
+    "drop_basic",
+    "drop_rare"
+  ]
+}

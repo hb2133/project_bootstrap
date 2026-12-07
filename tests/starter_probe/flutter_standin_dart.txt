@@ -1,0 +1,3 @@
+// A stand-in for package:flutter/foundation.dart, so the command family can be analyzed and run with Dart alone.
+// The family takes one name from it (managers/manager_events.dart marks Emit with it).
+const Object protected = Object();

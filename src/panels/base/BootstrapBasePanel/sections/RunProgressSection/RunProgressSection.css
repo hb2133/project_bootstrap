@@ -1,0 +1,32 @@
+.RunProgress__orb { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 18px; }
+.RunProgress__orb svg { width: 20px; height: 20px; }
+.RunProgress__orb[data-tone="Running"] { border: 3px solid var(--accent-ring); border-top-color: var(--accent); animation: Spin .8s linear infinite; }
+.RunProgress__orb[data-tone="Success"] { background: var(--ok-tint); color: var(--ok); }
+.RunProgress__orb[data-tone="Warning"] { background: var(--warn-tint); color: var(--warn); }
+.RunProgress__orb[data-tone="Error"] { background: var(--err-tint); color: var(--err); }
+.RunProgress__orb[data-tone="Info"] { background: var(--accent-tint); color: var(--accent); }
+.RunProgress__title { font-size: var(--text-title); line-height: 1.25; font-weight: 700; letter-spacing: -.03em; }
+.RunProgress__subtitle { margin-top: 6px; color: var(--ink-2); font-size: var(--text-md); word-break: break-all; user-select: text; }
+.RunProgress__steps { list-style: none; margin: 28px 0 0; padding: 20px 20px 4px; }
+.RunProgress__step { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; padding-bottom: 18px; }
+.RunProgress__step:not(:last-child)::before
+{
+    content: ""; position: absolute; left: 10.5px; top: 24px; bottom: 2px; width: 1px; background: var(--line-2);
+}
+.RunProgress__dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--line-2); }
+.RunProgress__dot svg { width: 11px; height: 11px; }
+.RunProgress__stepTitle { display: block; font-size: var(--text-md); font-weight: 600; color: var(--ink-3); }
+.RunProgress__stepDetail { display: block; font-size: 13px; color: var(--ink-3); }
+.RunProgress__step[data-state="Done"] .RunProgress__dot { background: var(--accent); color: #fff; box-shadow: none; }
+.RunProgress__step[data-state="Done"] .RunProgress__stepTitle { color: var(--ink); }
+.RunProgress__step[data-state="Done"] .RunProgress__stepDetail { color: var(--ink-2); }
+.RunProgress__step[data-state="Running"] .RunProgress__dot
+{
+    box-shadow: none; border: 2px solid var(--accent-ring); border-top-color: var(--accent); animation: Spin .8s linear infinite;
+}
+.RunProgress__step[data-state="Running"] .RunProgress__stepTitle { color: var(--ink); }
+.RunProgress__step[data-state="Running"] .RunProgress__stepDetail { color: var(--ink-2); }
+.RunProgress__step[data-state="Failed"] .RunProgress__dot { background: var(--err); color: #fff; box-shadow: none; }
+.RunProgress__step[data-state="Failed"] .RunProgress__stepTitle { color: var(--err); }
+.RunProgress__step[data-state="Failed"] .RunProgress__stepDetail { color: var(--ink-2); }
+.RunProgress__note { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 14px; background: var(--err-tint); color: var(--ink); }

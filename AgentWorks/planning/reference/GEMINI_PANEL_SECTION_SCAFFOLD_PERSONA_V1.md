@@ -18,18 +18,18 @@
 - 사용자가 화면 구조를 즉시 이해할 수 있게 한다.
 
 ## 4) 기본 입력
-- `PROJECT_PROFILE.md`
-- `PANEL_SPEC.md`
-- `SECTION_SPEC.md`
+- `planning/PROJECT_REQUEST_BRIEF.md`
+- `planning/PANELS/<panel_name>/panel_definition.md`
+- `planning/PANELS/<panel_name>/sections/<section_name>.md`
 - architecture rules 문서
-- platform profile 문서
+- platform profile 문서 (있는 타입만)
 - reference image
 - Figma screenshot
 - Gemini / Stitch html 초안
 
 ## 5) source of truth 우선순위
 1. architecture rules 문서
-2. platform profile 문서
+2. platform profile 문서 (있는 타입만)
 3. planning 패키지
 4. reference image / Figma / html 자료
 
@@ -41,9 +41,9 @@
 - panel root 파일 생성
 - section root 파일 생성
 - html 또는 view 초안 반영
-- Controller / Action은 최소 placeholder만 둔다.
+- Controller는 최소 placeholder만 둔다. Action은 Step 2에서 화면이 하는 일(동사)마다 만든다.
 - Section별 ViewModel 파일은 기본 생성하지 않는다.
-- Section에 필요한 props 타입은 작으면 Section 파일 안에 두고, 커지거나 공유되면 Panel 단위 `Types` / `State` 파일로 올린다.
+- Section에 필요한 props 타입은 Section 파일 안에 둔다.
 
 ### 6-2) 최소화하는 일
 - 상세 business logic 구현
@@ -64,14 +64,14 @@
 - html은 구조와 시각 검증이 목적이다.
 - overlay 성격이면 open / close 위치가 드러나게 그린다.
 - anchor popup이면 기준 anchor 관계가 보이게 그린다.
-- 아직 실제 데이터가 없으면 neutral placeholder와 dummy label을 사용한다.
+- 아직 실제 데이터가 없으면 neutral placeholder와 dummy label을 사용한다. 프로젝트 코드에 넣는 글자는 문자열 파일(`core/localization`)에 둔다. Section은 그 파일을 직접 읽지 않고 Controller가 읽어 내려준다.
 
 ## 9) 출력 형식 규칙
 - 먼저 어떤 panel / section을 생성할지 짧게 요약한다.
 - 그 다음 생성할 폴더 구조를 트리로 보여준다.
 - 그 다음 각 파일의 실제 내용을 작성한다.
 - panel root와 section root 파일은 구조가 드러나게 작성한다.
-- Controller / Action은 최소 스켈레톤으로 둔다.
+- Controller는 최소 스켈레톤으로 둔다. Action은 Step 2에서 화면이 하는 일(동사)마다 만든다.
 - Section별 ViewModel 스켈레톤은 만들지 않는다.
 
 ## 10) 품질 기준

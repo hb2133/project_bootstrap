@@ -1,0 +1,416 @@
+// Runs the Dart starter code and prints what it did as JSON.
+// tests/starter_code.test.ts copies this into a scaffolded project as bin/probe.dart and compares the output with the TypeScript probe's.
+import 'dart:convert';
+
+import 'package:{project_name}/core/services/csv_parser.dart';
+import 'package:{project_name}/managers/data/data_table.dart';
+import 'package:{project_name}/managers/data/data_table_manager.dart';
+import 'package:{project_name}/managers/data/data_table_record.dart';
+import 'package:{project_name}/managers/data/data_table_row.dart';
+import 'package:{project_name}/managers/data/json_data_manager.dart';
+import 'package:{project_name}/managers/manager.dart';
+import 'package:{project_name}/managers/manager_types.dart';
+
+final Map<String, Object?> Results = <String, Object?>{};
+
+Object? Attempt(Object? Function() Work)
+{
+  try
+  {
+    return Work();
+  }
+  on CsvParseError catch (Problem)
+  {
+    return 'ERROR ${Problem.Message}';
+  }
+  on DataTableError catch (Problem)
+  {
+    return 'ERROR ${Problem.Message}';
+  }
+  on JsonDataError catch (Problem)
+  {
+    return 'ERROR ${Problem.Message}';
+  }
+}
+
+String? Show(num? Value)
+{
+  if (Value == null)
+  {
+    return null;
+  }
+
+  return Value == Value.truncateToDouble() ? Value.toInt().toString() : Value.toString();
+}
+
+class FruitRow extends DataTableRow
+{
+  final String Name;
+  final num Price;
+  final bool IsSeasonal;
+  final String? Note;
+
+  FruitRow(DataTableRecord Source)
+      : Name = Source.ReadText('Name'),
+        Price = Source.ReadNumber('Price'),
+        IsSeasonal = Source.ReadFlag('IsSeasonal'),
+        Note = Source.ReadOptionalText('Note'),
+        super(Source.ReadText('Id'));
+
+  Map<String, Object?> Describe()
+  {
+    return <String, Object?>{'Key': Key, 'Name': Name, 'Price': Show(Price), 'IsSeasonal': IsSeasonal, 'Note': Note};
+  }
+}
+
+const String FruitsCsv = 'Id,Name,Price,IsSeasonal,Note\r\napple,"Apple, red",1200,true,\r\npear,"Pear ""Shingo""",2500.5,0,"two\nlines"\r\n';
+const String FruitsJson = '[{"Id":"apple","Name":"Apple, red","Price":1200,"IsSeasonal":true},{"Id":"pear","Name":"Pear \\"Shingo\\"","Price":2500.5,"IsSeasonal":false,"Note":"two\\nlines"}]';
+
+// A table whose source is CSV text.
+class CsvFruitManager extends DataTableManager<FruitRow>
+{
+  static final CsvFruitManager Instance = CsvFruitManager();
+
+  int ReadCount = 0;
+
+  @override
+  String get TableName
+  {
+    return 'fruits';
+  }
+
+  @override
+  Future<List<FruitRow>> ReadRows() async
+  {
+    ReadCount += 1;
+
+    return RecordsFrom(ParseCsvRecords(FruitsCsv)).map((Source) => FruitRow(Source)).toList();
+  }
+}
+
+// Dart only: reads slowly, so that two calls can overlap.
+class OverlapFruitManager extends DataTableManager<FruitRow>
+{
+  int ReadCount = 0;
+
+  @override
+  String get TableName
+  {
+    return 'fruits';
+  }
+
+  @override
+  Future<List<FruitRow>> ReadRows() async
+  {
+    ReadCount += 1;
+    await Future<void>.delayed(Duration.zero);
+
+    return RecordsFrom(ParseCsvRecords(FruitsCsv)).map((Source) => FruitRow(Source)).toList();
+  }
+}
+
+// Dart only: the first read fails.
+class FlakyFruitManager extends DataTableManager<FruitRow>
+{
+  int ReadCount = 0;
+
+  @override
+  String get TableName
+  {
+    return 'fruits';
+  }
+
+  // Not async on purpose: it throws before it returns a Future.
+  @override
+  Future<List<FruitRow>> ReadRows()
+  {
+    ReadCount += 1;
+
+    if (ReadCount == 1)
+    {
+      throw StateError('first read fails');
+    }
+
+    return Future<List<FruitRow>>.value(RecordsFrom(ParseCsvRecords(FruitsCsv)).map((Source) => FruitRow(Source)).toList());
+  }
+}
+
+// A table whose source is a JSON list.
+class JsonFruitManager extends DataTableManager<FruitRow>
+{
+  static final JsonFruitManager Instance = JsonFruitManager();
+
+  Object? Source = jsonDecode(FruitsJson);
+
+  @override
+  String get TableName
+  {
+    return 'fruits';
+  }
+
+  @override
+  Future<List<FruitRow>> ReadRows() async
+  {
+    return RecordsFrom(Source).map((Source) => FruitRow(Source)).toList();
+  }
+}
+
+Future<Object?> AttemptTable(JsonFruitManager Fruits, Object? Source) async
+{
+  Fruits.Source = Source;
+
+  try
+  {
+    await Fruits.Load();
+
+    return Fruits.Table.Keys;
+  }
+  on DataTableError catch (Problem)
+  {
+    return 'ERROR ${Problem.Message}';
+  }
+}
+
+DataTableRecord Loose(Object? Value, [int RowNumber = 1])
+{
+  return DataTableRecord('loose', RowNumber, <String, Object?>{'Value': Value});
+}
+
+DataTableRecord LooseMissing([int RowNumber = 1])
+{
+  return DataTableRecord('loose', RowNumber, <String, Object?>{});
+}
+
+class KeyRow extends DataTableRow
+{
+  KeyRow(super.Key);
+}
+
+// JSON data: one key holds a group of values
+class DropItem
+{
+  final String ItemId;
+  final num Rate;
+
+  DropItem(this.ItemId, this.Rate);
+}
+
+class DropInfo
+{
+  final List<DropItem> Items;
+  final List<num> Gold;
+  final String? Note;
+
+  DropInfo(this.Items, this.Gold, this.Note);
+}
+
+const String DropsJson = '{"drop_basic":{"Items":[{"ItemId":"seed","Rate":0.5}],"Gold":[1,5]},'
+    '"drop_rare":{"Items":[{"ItemId":"gem","Rate":0.05},{"ItemId":"seed","Rate":1}],"Gold":[10,50],"Note":"boss"}}';
+
+class DropDataManager extends JsonDataManager<DropInfo>
+{
+  static final DropDataManager Instance = DropDataManager();
+
+  int ReadCount = 0;
+  String Source = DropsJson;
+
+  @override
+  String get DataName
+  {
+    return 'drops';
+  }
+
+  @override
+  Future<String> ReadSource() async
+  {
+    ReadCount += 1;
+
+    return Source;
+  }
+
+  @override
+  DropInfo Convert(String Key, Map<String, Object?> Entry)
+  {
+    final Items = (Entry['Items'] as List).cast<Map<String, dynamic>>();
+
+    return DropInfo(
+      Items.map((Item) => DropItem(Item['ItemId'] as String, Item['Rate'] as num)).toList(),
+      (Entry['Gold'] as List).cast<num>(),
+      Entry['Note'] as String?,
+    );
+  }
+}
+
+Map<String, Object?> DescribeDrop(DropInfo Drop)
+{
+  return <String, Object?>{
+    'Items': Drop.Items.map((Item) => '${Item.ItemId}:${Show(Item.Rate)}').toList(),
+    'Gold': Drop.Gold.map((Amount) => Show(Amount)).toList(),
+    'Note': Drop.Note,
+  };
+}
+
+Future<Object?> AttemptDrops(DropDataManager Drops, String Source) async
+{
+  Drops.Source = Source;
+
+  try
+  {
+    await Drops.Load();
+
+    return Drops.Keys;
+  }
+  on JsonDataError catch (Problem)
+  {
+    return 'ERROR ${Problem.Message}';
+  }
+}
+
+Future<void> main() async
+{
+  // Parser
+  Results['csv.basic'] = Attempt(() => ParseCsv('a,b\n1,2\n'));
+  Results['csv.noTrailingNewline'] = Attempt(() => ParseCsv('a,b\n1,2'));
+  Results['csv.crlf'] = Attempt(() => ParseCsv('a,b\r\n1,2\r\n'));
+  Results['csv.loneCr'] = Attempt(() => ParseCsv('a,b\r1,2\r'));
+  Results['csv.bom'] = Attempt(() => ParseCsv('﻿a,b\n1,2'));
+  Results['csv.sameTable'] = <List<String>>[<String>['a', 'b'], <String>['1', '2']];
+  Results['csv.quoted'] = Attempt(() => ParseCsv('"a,1","say ""hi""","two\nlines"\n'));
+  Results['csv.quotedCrlfInside'] = Attempt(() => ParseCsv('"x\r\ny",z\r\n'));
+  Results['csv.emptyCells'] = Attempt(() => ParseCsv('a,,c\n,,\n"",x\n'));
+  Results['csv.blankLines'] = Attempt(() => ParseCsv('a\n\n\nb\n'));
+  Results['csv.empty'] = Attempt(() => ParseCsv(''));
+  Results['csv.spaces'] = Attempt(() => ParseCsv(' a , b \n'));
+  Results['csv.error.unclosed'] = Attempt(() => ParseCsv('a\n"b'));
+  Results['csv.error.afterQuote'] = Attempt(() => ParseCsv('"a"b\n'));
+  Results['csv.error.middleQuote'] = Attempt(() => ParseCsv('a"b\n'));
+  Results['csv.error.lineCount'] = Attempt(() => ParseCsv('"a\nb"\nc"d'));
+
+  Results['records.basic'] = Attempt(() => ParseCsvRecords('Id, Name \n1,One\n2\n'));
+  Results['records.headerOnly'] = Attempt(() => ParseCsvRecords('Id,Name\n'));
+  Results['records.empty'] = Attempt(() => ParseCsvRecords(''));
+  Results['records.error.tooMany'] = Attempt(() => ParseCsvRecords('Id\n1,2\n'));
+  Results['records.error.duplicate'] = Attempt(() => ParseCsvRecords('Id,Id\n'));
+  Results['records.error.noName'] = Attempt(() => ParseCsvRecords('Id,,X\n'));
+
+  // Dart only: calls that overlap share one read, and a failed read is tried again.
+  final Overlap = OverlapFruitManager();
+
+  await Future.wait(<Future<void>>[Overlap.Load(), Overlap.Load()]);
+  await Overlap.Load();
+  Results['load.overlap.readCount'] = Overlap.ReadCount;
+
+  final Flaky = FlakyFruitManager();
+  var FlakyFirst = 'ok';
+
+  try
+  {
+    await Flaky.Load();
+  }
+  catch (_)
+  {
+    FlakyFirst = 'failed';
+  }
+
+  await Flaky.Load();
+  Results['load.retry'] = <Object>[FlakyFirst, Flaky.ReadCount, Flaky.Table.Keys.length];
+
+  // Tables
+  final CsvFruits = CsvFruitManager.Instance;
+  final JsonFruits = JsonFruitManager.Instance;
+
+  Results['manager.readBeforeUse'] = CsvFruits.ReadCount;
+  Results['table.error.beforeLoad'] = Attempt(() => CsvFruits.Table.Keys);
+  await CsvFruits.Load();
+  await CsvFruits.Load();
+  await JsonFruits.Load();
+  Results['table.csv.rows'] = Attempt(() => CsvFruits.Table.Rows.map((Row) => Row.Describe()).toList());
+  Results['table.json.rows'] = Attempt(() => JsonFruits.Table.Rows.map((Row) => Row.Describe()).toList());
+  Results['table.name'] = CsvFruits.Table.Name;
+  Results['table.keys'] = CsvFruits.Table.Keys;
+  Results['table.has'] = <bool>[CsvFruits.Table.Has('apple'), CsvFruits.Table.Has('melon'), CsvFruits.Table.Has('toString')];
+  Results['table.find'] = <String?>[CsvFruits.Table.Find('pear')?.Name, CsvFruits.Table.Find('melon')?.Name];
+  Results['table.get.missing'] = Attempt(() => CsvFruits.Table.Get('melon'));
+  Results['manager.type'] = CsvFruits.Type.name;
+  Results['manager.typeIsReferenceData'] = CsvFruits.Type == ManagerType.ReferenceData;
+  // ignore: unnecessary_type_check
+  Results['manager.isManager'] = CsvFruits is Manager;
+  Results['manager.readOnce'] = CsvFruits.ReadCount;
+  Results['manager.singleton'] = <bool>[
+    identical(CsvFruitManager.Instance, CsvFruits),
+    identical(JsonFruits, CsvFruits) == false,
+    // ignore: unnecessary_type_check
+    JsonFruits is JsonFruitManager,
+  ];
+
+  final BrokenTable = JsonFruitManager();
+
+  Results['table.error.notList'] = await AttemptTable(BrokenTable, <String, Object?>{});
+  Results['table.error.notObject'] = await AttemptTable(BrokenTable, <Object?>[1]);
+  Results['table.error.duplicateKey'] = await AttemptTable(BrokenTable, <Object?>[
+    <String, Object?>{'Id': 'apple', 'Name': 'A', 'Price': 1, 'IsSeasonal': 1},
+    <String, Object?>{'Id': 'apple', 'Name': 'B', 'Price': 2, 'IsSeasonal': 0},
+  ]);
+  Results['row.error.rowNumber'] = await AttemptTable(BrokenTable, <Object?>[
+    <String, Object?>{'Id': 'apple', 'Name': 'A', 'Price': 1, 'IsSeasonal': 1},
+    <String, Object?>{'Id': 'pear', 'Name': 'B', 'Price': '12a', 'IsSeasonal': 0},
+  ]);
+  Results['row.error.missingKey'] = await AttemptTable(BrokenTable, <Object?>[
+    <String, Object?>{'Name': 'A', 'Price': 1, 'IsSeasonal': 1},
+  ]);
+  // A failed read keeps nothing, so the next Load reads again.
+  Results['manager.readsAgainAfterFailure'] = await AttemptTable(BrokenTable, jsonDecode(FruitsJson));
+
+  // Columns, one value at a time
+  const NumberTexts = <String>['1.', '.5', '1e3', ' 42 ', '-7', '+3', '0x10', '1,000', 'abc', 'Infinity'];
+
+  Results['row.numbers'] = NumberTexts.map((Text) => Attempt(() => Show(Loose(Text).ReadNumber('Value')))).toList();
+  Results['row.numbers.typed'] = <Object?>[5, 0.25, true].map((Value) => Attempt(() => Show(Loose(Value).ReadNumber('Value')))).toList();
+  Results['row.flags'] = <String>['TRUE', ' false ', '1', '0', 'no'].map((Text) => Attempt(() => Loose(Text).ReadFlag('Value'))).toList();
+  Results['row.flags.typed'] = <Object?>[true, 0, 2].map((Value) => Attempt(() => Loose(Value).ReadFlag('Value'))).toList();
+  Results['row.text.typed'] = <Object?>[12, false, <int>[1]].map((Value) => Attempt(() => Loose(Value).ReadText('Value'))).toList();
+  Results['row.text.keepsSpaces'] = Attempt(() => Loose(' a ').ReadText('Value'));
+  Results['row.optional.missing'] = <Object?>[
+    Attempt(() => LooseMissing().ReadOptionalText('Value')),
+    Attempt(() => Show(LooseMissing().ReadOptionalNumber('Value'))),
+    Attempt(() => LooseMissing().ReadOptionalFlag('Value')),
+  ];
+  Results['row.optional.blank'] = <Object?>[
+    Attempt(() => Loose('  ').ReadOptionalText('Value')),
+    Attempt(() => Show(Loose('').ReadOptionalNumber('Value'))),
+    Attempt(() => Loose(null).ReadOptionalFlag('Value')),
+  ];
+  Results['row.required.missing'] = <Object?>[
+    Attempt(() => LooseMissing().ReadText('Value')),
+    Attempt(() => Show(LooseMissing(7).ReadNumber('Value'))),
+    Attempt(() => Loose(' ').ReadFlag('Value')),
+  ];
+
+  Results['table.error.duplicateKeyDirect'] = Attempt(() => DataTable<KeyRow>('loose', <KeyRow>[KeyRow('row'), KeyRow('row')]));
+
+  // JSON data
+  final Drops = DropDataManager.Instance;
+
+  Results['json.readBeforeUse'] = Drops.ReadCount;
+  Results['json.error.beforeLoad'] = Attempt(() => Drops.Keys);
+  await Drops.Load();
+  await Drops.Load();
+  Results['json.keys'] = Attempt(() => Drops.Keys);
+  Results['json.has'] = <bool>[Drops.Has('drop_basic'), Drops.Has('drop_none'), Drops.Has('toString')];
+  Results['json.get'] = Attempt(() => DescribeDrop(Drops.Get('drop_rare')));
+  Results['json.find'] = <int?>[Drops.Find('drop_basic')?.Gold.length, Drops.Find('drop_none')?.Gold.length];
+  Results['json.get.missing'] = Attempt(() => Drops.Get('drop_none'));
+  Results['json.type'] = Drops.Type.name;
+  // ignore: unnecessary_type_check
+  Results['json.isManager'] = Drops is Manager;
+  Results['json.readOnce'] = Drops.ReadCount;
+  Results['json.singleton'] = <bool>[identical(DropDataManager.Instance, Drops), identical(Drops, CsvFruits) == false];
+
+  final BrokenDrops = DropDataManager();
+
+  Results['json.error.notObject'] = await AttemptDrops(BrokenDrops, '[1, 2]');
+  Results['json.error.entryNotObject'] = await AttemptDrops(BrokenDrops, '{"drop_basic": 1}');
+  Results['json.readsAgainAfterFailure'] = await AttemptDrops(BrokenDrops, DropsJson);
+
+  print(jsonEncode(Results));
+}

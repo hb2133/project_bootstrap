@@ -1,0 +1,16 @@
+{
+  "call.result": "abab",
+  "call.async": 1,
+  "call.sameFunction": true,
+  "call.notThenable": true,
+  "call.throws": "failed on purpose",
+  "event.seen": [
+    1
+  ],
+  "refuse.unknownManager": "Process bridge: no Manager is registered as \"NopeManager\".",
+  "refuse.prototypeName": "Process bridge: no Manager is registered as \"constructor\".",
+  "refuse.notExposed": "Process bridge: EchoManager does not expose \"Hidden\".",
+  "refuse.inherited": "Process bridge: EchoManager does not expose \"Emit\".",
+  "refuse.argsNotList": "Process bridge: EchoManager.Echo cannot be called.",
+  "refuse.namesNotText": "Process bridge: no Manager is registered as \"1\"."
+}

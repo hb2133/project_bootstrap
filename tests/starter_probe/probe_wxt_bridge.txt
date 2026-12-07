@@ -1,0 +1,91 @@
+// Runs the process bridge of the browser extension starter code without a browser and prints what it did as JSON.
+// tests/starter_code.test.ts copies this into a scaffolded project as probe_bridge.ts, next to a sample Manager and a list that registers it.
+// Both ends are the real starter files. Only 'wxt/browser' is a stand-in (wxt_browser.ts), because the real one needs a browser.
+import { GetProcessBridge } from '@/core/infra/ProcessBridgeClient';
+import { ProcessBridgeChannel } from '@/core/infra/ProcessBridgeContract';
+import { RemoteManagerOf, SubscribeRemoteEvent } from '@/managers/process_bridge/ProcessBridgeRemote';
+import { RegisterProcessBridge } from '@/managers/process_bridge/RegisterProcessBridge';
+import { browser, StandIn } from './wxt_browser';
+
+const Results: Record<string, unknown> = {};
+
+// The background reads its own address to tell its pages from web pages.
+(globalThis as unknown as Record<string, unknown>).location = { origin: 'chrome-extension://probe' };
+
+async function Refusal(ManagerName: unknown, MethodName: unknown, Args: unknown): Promise<string>
+{
+    try
+    {
+        await GetProcessBridge().Invoke(ManagerName as string, MethodName as string, Args as unknown[]);
+
+        return 'allowed';
+    }
+    catch (Problem)
+    {
+        return Problem instanceof Error ? Problem.message : String(Problem);
+    }
+}
+
+// Checked by the compiler only. Never called.
+export function CheckTypes(): void
+{
+    const Echo = RemoteManagerOf('EchoManager');
+    const Text: Promise<string> = Echo.Echo('x', 1);
+    const Count: Promise<number> = Echo.Count();
+
+    void Text;
+    void Count;
+    // @ts-expect-error Hidden is not in Exposed, so the screen does not see it.
+    void Echo.Hidden;
+    // @ts-expect-error Echo takes text and a number.
+    void Echo.Echo(1);
+    // @ts-expect-error No Manager is registered under this name.
+    RemoteManagerOf('NopeManager');
+}
+
+async function Main(): Promise<void>
+{
+    // Before the background registers the bridge nobody answers.
+    Results['call.beforeRegister'] = await Refusal('EchoManager', 'Count', []);
+    RegisterProcessBridge();
+
+    const Echo = RemoteManagerOf('EchoManager');
+    const Seen: number[] = [];
+    const Stop = SubscribeRemoteEvent<{ Text: string; Calls: number }>('EchoManager.Echoed', (Payload) => Seen.push(Payload.Calls));
+
+    Results['call.result'] = await Echo.Echo('ab', 2);
+    Results['call.async'] = await Echo.Count();
+    Results['call.sameFunction'] = Echo.Echo === Echo.Echo;
+    // Awaiting the stand-in itself must not send a call named "then".
+    Results['call.notThenable'] = (Echo as unknown as { then?: unknown }).then === undefined;
+    Results['call.throws'] = await Echo.Fail().then(() => 'no error', (Problem: Error) => Problem.message);
+    // A content script cannot fake an event either: a screen ignores a message that comes from a web page.
+    StandIn.SenderUrl = 'https://example.com/page';
+    await browser.runtime.sendMessage({ Channel: ProcessBridgeChannel.Event, EventName: 'EchoManager.Echoed', Payload: { Text: 'fake', Calls: 99 } });
+    StandIn.SenderUrl = 'chrome-extension://probe/popup.html';
+    Stop();
+    await Echo.Echo('c', 1);
+    // Only the call made while listening was seen.
+    Results['event.seen'] = Seen;
+    Results['refuse.unknownManager'] = await Refusal('NopeManager', 'Echo', []);
+    Results['refuse.prototypeName'] = await Refusal('constructor', 'Echo', []);
+    Results['refuse.notExposed'] = await Refusal('EchoManager', 'Hidden', []);
+    Results['refuse.inherited'] = await Refusal('EchoManager', 'Emit', ['x', 1]);
+    Results['refuse.argsNotList'] = await Refusal('EchoManager', 'Echo', 'ab');
+    // No list at all goes across as it is, and the background refuses it.
+    Results['refuse.argsMissing'] = await Refusal('EchoManager', 'Echo', undefined);
+    Results['refuse.namesNotText'] = await Refusal(1, 2, []);
+    // A content script runs inside a web page. Its calls are refused before any Manager is reached.
+    StandIn.SenderUrl = 'https://example.com/page';
+    Results['refuse.contentScript'] = await Refusal('EchoManager', 'Count', []);
+    StandIn.SenderUrl = 'chrome-extension://probe/popup.html';
+    Results['call.afterRefusal'] = await Echo.Count();
+    // undefined does not survive the message (JSON). An argument left out at the end stays left out: the screen's end drops it before sending.
+    Results['args.trailingUndefined'] = await Echo.Describe('a', undefined, undefined);
+    Results['args.none'] = await Echo.Describe(undefined);
+    // Anywhere else it arrives as null, the way Chrome carries it. A method that takes a value that may be missing treats both the same.
+    Results['args.middleUndefined'] = await Echo.Describe(undefined, 'b');
+    console.log(JSON.stringify(Results));
+}
+
+void Main();

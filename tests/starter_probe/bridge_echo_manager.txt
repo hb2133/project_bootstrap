@@ -1,0 +1,42 @@
+// A sample Manager that runs in the main process. tests/starter_code.test.ts puts it into a scaffolded Electron project
+// as src/managers/process_bridge/echo_manager/EchoManager.ts, the way an app would add its own.
+import { ManagerType } from '@/managers/ManagerTypes';
+import { ProcessBridgeManager } from '@/managers/process_bridge/ProcessBridgeManager';
+
+export class EchoManager extends ProcessBridgeManager
+{
+    public readonly Type = ManagerType.Integration;
+    public readonly Exposed = ['Echo', 'Count', 'Fail', 'Describe'] as const;
+
+    private Calls = 0;
+
+    public Echo(Text: string, Times: number): string
+    {
+        this.Calls += 1;
+        this.Emit('EchoManager.Echoed', { Text, Calls: this.Calls });
+
+        return Text.repeat(Times);
+    }
+
+    public async Count(): Promise<number>
+    {
+        return this.Calls;
+    }
+
+    public Fail(): never
+    {
+        throw new Error('failed on purpose');
+    }
+
+    // Tells how each argument arrived, so a probe can see what the bridge did to undefined.
+    public Describe(...Args: unknown[]): string
+    {
+        return Args.map((Item) => (Item === undefined ? 'undefined' : Item === null ? 'null' : typeof Item)).join(',');
+    }
+
+    // Not in Exposed. The screen must not reach it.
+    public Hidden(): string
+    {
+        return 'hidden';
+    }
+}

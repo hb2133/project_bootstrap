@@ -1,0 +1,13 @@
+.RunLog { display: flex; flex-direction: column; min-height: 0; }
+.RunLog__view
+{
+    flex: 1; min-height: 0; padding: 16px 18px; border-radius: var(--radius-lg); overflow-y: auto;
+    background: var(--term); color: var(--term-text); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7;
+    scrollbar-width: thin; scrollbar-color: var(--term-dim) transparent; user-select: text;
+}
+.RunLog__line { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; word-break: break-all; white-space: pre-wrap; }
+.RunLog__time { color: var(--term-dim); user-select: none; }
+.RunLog__line[data-kind="Command"] .RunLog__text { color: var(--term-cmd); }
+.RunLog__line[data-kind="Error"] .RunLog__text { color: var(--term-bad); }
+.RunLog__line[data-kind="Warning"] .RunLog__text { color: var(--term-warn); }
+.RunLog__line[data-kind="Success"] .RunLog__text { color: var(--term-good); }

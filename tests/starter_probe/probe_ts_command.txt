@@ -1,0 +1,68 @@
+// Runs the command family of the Electron starter code without Electron and prints what it did as JSON.
+// tests/starter_code.test.ts copies this into a scaffolded project as probe_command.ts, next to a sample command Manager and a list that registers it.
+// The channel (core/infra/CommandChannel.ts) and the entry files need Electron, so this probe hands requests to the family directly.
+import { ParseCommandArguments } from '@/managers/command/CommandArguments';
+import { AnswerCommandRequest, ListCommands } from '@/managers/command/CommandCall';
+import { CommandManager } from '@/managers/command/CommandManager';
+
+const Results: Record<string, unknown> = {};
+const Seen: unknown[] = [];
+const Run = (Name: unknown, Args?: unknown) => AnswerCommandRequest({ Kind: 'Run', Name, Args });
+
+async function Main(): Promise<void>
+{
+    CommandManager.SetEventSink((EventName, Payload) => Seen.push([EventName, Payload]));
+
+    // The list is taken from the registered Managers. The name starts with the key of the list without "CommandManager".
+    Results['list.names'] = ListCommands().map((Item) => Item.Name);
+    Results['list.item'] = ListCommands().find((Item) => Item.Name === 'Echo.Keep');
+    Results['list.request'] = JSON.stringify(await AnswerCommandRequest({ Kind: 'List' })) === JSON.stringify({ Ok: true, Result: ListCommands() });
+
+    Results['run.result'] = await Run('Echo.Repeat', { Text: 'ab', Times: 2 });
+    // Arguments given on the command line arrive as text.
+    Results['run.numberFromText'] = await Run('Echo.Repeat', { Text: 'ab', Times: '3' });
+    Results['run.async'] = await Run('Echo.Count');
+    Results['run.jsonFromText'] = await Run('Echo.Keep', { Value: '{"A":[1,2]}', IsLoud: 'true' });
+    Results['run.jsonAsValue'] = await Run('Echo.Keep', { Value: { A: 1 }, IsLoud: false });
+    Results['run.optionalLeftOut'] = await Run('Echo.Keep', { Value: 1 });
+    Results['run.noArgsGiven'] = await Run('Echo.Count', null);
+    Results['run.noResult'] = await Run('Echo.Nothing');
+    Results['run.throws'] = await Run('Echo.Fail');
+    Results['event.seen'] = Seen;
+
+    Results['refuse.unknownCommand'] = await Run('Echo.Nope');
+    Results['refuse.unknownGroup'] = await Run('Nope.Repeat', { Text: 'a', Times: 1 });
+    Results['refuse.noGroup'] = await Run('Repeat', { Text: 'a', Times: 1 });
+    Results['refuse.fullManagerName'] = await Run('EchoCommandManager.Repeat', { Text: 'a', Times: 1 });
+    Results['refuse.notACommand'] = await Run('Echo.Hidden');
+    Results['refuse.inherited'] = await Run('Echo.Emit');
+    Results['refuse.prototypeName'] = await Run('Echo.constructor');
+    Results['refuse.missingArg'] = await Run('Echo.Repeat', { Text: 'a' });
+    Results['refuse.unknownArg'] = await Run('Echo.Repeat', { Text: 'a', Times: 1, Extra: 1 });
+    Results['refuse.wrongKind'] = await Run('Echo.Repeat', { Text: 'a', Times: 'x' });
+    Results['refuse.textMustBeText'] = await Run('Echo.Repeat', { Text: 1, Times: 1 });
+    Results['refuse.badBoolean'] = await Run('Echo.Keep', { Value: 1, IsLoud: 'yes' });
+    Results['refuse.badJson'] = await Run('Echo.Keep', { Value: '{' });
+    Results['refuse.argsNotObject'] = await Run('Echo.Count', [1]);
+    Results['refuse.nameNotText'] = await Run(1);
+    Results['refuse.notARequest'] = await AnswerCommandRequest('Echo.Count');
+    Results['refuse.nothing'] = await AnswerCommandRequest(undefined);
+
+    Results['parse.list'] = ParseCommandArguments(['--list']);
+    Results['parse.run'] = ParseCommandArguments(['Echo.Repeat', '--Text', 'two words', '--Times', '2']);
+    Results['parse.valueLooksLikeFlag'] = ParseCommandArguments(['Echo.Repeat', '--Text', '--x']);
+    Results['parse.flagEatsNoFlag'] = ParseCommandArguments(['Echo.Repeat', '--Text', '--standalone']);
+    Results['parse.dashesAfterEquals'] = ParseCommandArguments(['Echo.Repeat', '--Text=--x']);
+    Results['parse.equalsForm'] = ParseCommandArguments(['Echo.Repeat', '--Text=a=b', '--Times=2', '--standalone']);
+    Results['parse.emptyAfterEquals'] = ParseCommandArguments(['Echo.Repeat', '--Text=']);
+    Results['parse.json'] = ParseCommandArguments(['Echo.Keep', '--json', '{"Value":[1],"IsLoud":true}', '--IsLoud', 'false']);
+    Results['parse.standalone'] = ParseCommandArguments(['--standalone', 'Echo.Count']);
+    Results['parse.noName'] = ParseCommandArguments([]);
+    Results['parse.flagWithoutValue'] = ParseCommandArguments(['Echo.Repeat', '--Text']);
+    Results['parse.jsonNotObject'] = ParseCommandArguments(['Echo.Keep', '--json', '[1]']);
+    Results['parse.secondName'] = ParseCommandArguments(['Echo.Count', 'Echo.Repeat']);
+
+    console.log(JSON.stringify(Results));
+}
+
+void Main();

@@ -1,0 +1,88 @@
+// Runs the process bridge of the Electron starter code without Electron and prints what it did as JSON.
+// tests/starter_code.test.ts copies this into a scaffolded project as probe_bridge.ts, next to a sample Manager and a list that registers it.
+// preload.ts and the main-process wiring need Electron, so a stand-in with the same two functions takes their place here.
+import { ProcessBridgeGlobalName } from '@/core/infra/ProcessBridgeContract';
+import type { ProcessBridgeApi } from '@/core/infra/ProcessBridgeContract';
+import { CallProcessBridgeManager } from '@/managers/process_bridge/ProcessBridgeCall';
+import { ProcessBridgeManager } from '@/managers/process_bridge/ProcessBridgeManager';
+import { RemoteManagerOf, SubscribeRemoteEvent } from '@/managers/process_bridge/ProcessBridgeRemote';
+
+const Results: Record<string, unknown> = {};
+const Listeners = new Map<string, Set<(Payload: unknown) => void>>();
+// What crosses the real bridge is copied as plain data. The stand-in copies the arguments the same way.
+const StandInBridge: ProcessBridgeApi = {
+    Invoke: (ManagerName, MethodName, Args) => CallProcessBridgeManager(ManagerName, MethodName, JSON.parse(JSON.stringify(Args))),
+    Subscribe: (EventName, Listener) =>
+    {
+        const Group = Listeners.get(EventName) ?? new Set();
+
+        Group.add(Listener);
+        Listeners.set(EventName, Group);
+
+        return () =>
+        {
+            Group.delete(Listener);
+        };
+    },
+};
+
+(globalThis as unknown as Record<string, unknown>)[ProcessBridgeGlobalName] = StandInBridge;
+ProcessBridgeManager.SetEventSink((EventName, Payload) => Listeners.get(EventName)?.forEach((Listener) => Listener(Payload)));
+
+async function Refusal(ManagerName: unknown, MethodName: unknown, Args: unknown): Promise<string>
+{
+    try
+    {
+        await CallProcessBridgeManager(ManagerName, MethodName, Args);
+
+        return 'allowed';
+    }
+    catch (Problem)
+    {
+        return Problem instanceof Error ? Problem.message : String(Problem);
+    }
+}
+
+// Checked by the compiler only. Never called.
+export function CheckTypes(): void
+{
+    const Echo = RemoteManagerOf('EchoManager');
+    const Text: Promise<string> = Echo.Echo('x', 1);
+    const Count: Promise<number> = Echo.Count();
+
+    void Text;
+    void Count;
+    // @ts-expect-error Hidden is not in Exposed, so the screen does not see it.
+    void Echo.Hidden;
+    // @ts-expect-error Echo takes text and a number.
+    void Echo.Echo(1);
+    // @ts-expect-error No Manager is registered under this name.
+    RemoteManagerOf('NopeManager');
+}
+
+async function Main(): Promise<void>
+{
+    const Echo = RemoteManagerOf('EchoManager');
+    const Seen: number[] = [];
+    const Stop = SubscribeRemoteEvent<{ Text: string; Calls: number }>('EchoManager.Echoed', (Payload) => Seen.push(Payload.Calls));
+
+    Results['call.result'] = await Echo.Echo('ab', 2);
+    Results['call.async'] = await Echo.Count();
+    Results['call.sameFunction'] = Echo.Echo === Echo.Echo;
+    // Awaiting the stand-in itself must not send a call named "then".
+    Results['call.notThenable'] = (Echo as unknown as { then?: unknown }).then === undefined;
+    Results['call.throws'] = await Echo.Fail().then(() => 'no error', (Problem: Error) => Problem.message);
+    Stop();
+    await Echo.Echo('c', 1);
+    // Only the call made while listening was seen.
+    Results['event.seen'] = Seen;
+    Results['refuse.unknownManager'] = await Refusal('NopeManager', 'Echo', []);
+    Results['refuse.prototypeName'] = await Refusal('constructor', 'Echo', []);
+    Results['refuse.notExposed'] = await Refusal('EchoManager', 'Hidden', []);
+    Results['refuse.inherited'] = await Refusal('EchoManager', 'Emit', ['x', 1]);
+    Results['refuse.argsNotList'] = await Refusal('EchoManager', 'Echo', 'ab');
+    Results['refuse.namesNotText'] = await Refusal(1, 2, []);
+    console.log(JSON.stringify(Results));
+}
+
+void Main();

@@ -1,0 +1,23 @@
+{
+  "call.beforeRegister": "Could not establish connection. Receiving end does not exist.",
+  "call.result": "abab",
+  "call.async": 1,
+  "call.sameFunction": true,
+  "call.notThenable": true,
+  "call.throws": "failed on purpose",
+  "event.seen": [
+    1
+  ],
+  "refuse.unknownManager": "Process bridge: no Manager is registered as \"NopeManager\".",
+  "refuse.prototypeName": "Process bridge: no Manager is registered as \"constructor\".",
+  "refuse.notExposed": "Process bridge: EchoManager does not expose \"Hidden\".",
+  "refuse.inherited": "Process bridge: EchoManager does not expose \"Emit\".",
+  "refuse.argsNotList": "Process bridge: EchoManager.Echo cannot be called.",
+  "refuse.namesNotText": "Process bridge: no Manager is registered as \"1\".",
+  "refuse.contentScript": "Process bridge: only the pages of this extension may call it.",
+  "call.afterRefusal": 2,
+  "args.trailingUndefined": "string",
+  "args.none": "",
+  "args.middleUndefined": "null,string",
+  "refuse.argsMissing": "Process bridge: EchoManager.Echo cannot be called."
+}

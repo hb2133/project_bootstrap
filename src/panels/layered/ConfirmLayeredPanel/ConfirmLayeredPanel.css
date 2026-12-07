@@ -1,0 +1,10 @@
+.ConfirmLayeredPanel
+{
+    width: 440px; padding: 24px; border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-pop);
+}
+.ConfirmContent__title { margin: 0 0 8px; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+.ConfirmContent__path { color: var(--ink-2); font-size: var(--text-md); word-break: break-all; user-select: text; }
+.ConfirmContent__rows { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; margin: 14px 0 0; font-size: 14px; }
+.ConfirmContent__rows dt { color: var(--ink-2); white-space: nowrap; }
+.ConfirmContent__rows dd { margin: 0; }
+.ConfirmActions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }

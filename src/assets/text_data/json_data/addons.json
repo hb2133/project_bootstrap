@@ -1,0 +1,158 @@
+{
+  "supabase": {
+    "label": "Supabase",
+    "summary": "Supabase Database/Auth 연동을 준비하는 플랫폼별 기반 골격과 매뉴얼",
+    "profiles": {
+      "nodejs-front": {
+        "display_name": "Supabase (Node.js)",
+        "template_path": "templates/addons/supabase/profiles/nodejs-front/scaffold",
+        "output_path": "src/core/addons/supabase",
+        "package_dependencies": [
+          "@supabase/supabase-js",
+          "@supabase/ssr"
+        ],
+        "docs_copy": [
+          {
+            "path": "templates/addons/supabase/docs/SUPABASE_INTEGRATION_WORKFLOW.md",
+            "destination": "addons/supabase",
+            "mode": "file"
+          },
+          {
+            "path": "templates/addons/supabase/profiles/nodejs-front/docs/SUPABASE_NODEJS_GUIDE.md",
+            "destination": "addons/supabase",
+            "mode": "file"
+          }
+        ]
+      },
+      "wxt-browser-extension": {
+        "display_name": "Supabase (WXT)",
+        "template_path": "templates/addons/supabase/profiles/wxt-browser-extension/scaffold",
+        "output_path": "src/core/addons/supabase",
+        "package_dependencies": [
+          "@supabase/supabase-js"
+        ],
+        "manifest_permissions": [
+          "storage"
+        ],
+        "docs_copy": [
+          {
+            "path": "templates/addons/supabase/docs/SUPABASE_INTEGRATION_WORKFLOW.md",
+            "destination": "addons/supabase",
+            "mode": "file"
+          },
+          {
+            "path": "templates/addons/supabase/profiles/wxt-browser-extension/docs/SUPABASE_WXT_GUIDE.md",
+            "destination": "addons/supabase",
+            "mode": "file"
+          }
+        ]
+      },
+      "electron-desktop": {
+        "display_name": "Supabase (Electron)",
+        "template_path": "templates/addons/supabase/profiles/electron-desktop/scaffold",
+        "output_path": "src/core/addons/supabase",
+        "package_dependencies": [
+          "@supabase/supabase-js"
+        ],
+        "docs_copy": [
+          {
+            "path": "templates/addons/supabase/docs/SUPABASE_INTEGRATION_WORKFLOW.md",
+            "destination": "addons/supabase",
+            "mode": "file"
+          },
+          {
+            "path": "templates/addons/supabase/profiles/electron-desktop/docs/SUPABASE_ELECTRON_GUIDE.md",
+            "destination": "addons/supabase",
+            "mode": "file"
+          }
+        ]
+      }
+    }
+  },
+  "cloudflare-workers": {
+    "label": "Cloudflare Workers",
+    "summary": "Git 연결 없이 로컬 프로젝트를 바로 Cloudflare Workers에 검증·배포하는 vinext 코드와 명령",
+    "profiles": {
+      "nodejs-front": {
+        "display_name": "Cloudflare Workers (Node.js)",
+        "template_path": "templates/addons/cloudflare-workers/profiles/nodejs-front/scaffold",
+        "output_path": "src/core/addons/cloudflare-workers",
+        "eslint_ignore_paths": [
+          "dist/**"
+        ],
+        "disable_config_options": [
+          {
+            "path": "next.config.ts",
+            "options": [
+              "cacheComponents",
+              "partialPrefetching"
+            ]
+          }
+        ],
+        "vite_plugins": [
+          {
+            "path": "vite.config.ts",
+            "package": "@tailwindcss/vite",
+            "import_name": "tailwindcss",
+            "version_from": "tailwindcss",
+            "when_packages": [
+              "@tailwindcss/turbopack"
+            ],
+            "unless_packages": [
+              "@tailwindcss/postcss"
+            ]
+          }
+        ],
+        "tsconfig_include": [
+          ".cloudflare/types/**/*.ts"
+        ],
+        "setup_commands": [
+          [
+            "npm",
+            "install",
+            "--save-exact",
+            "react-server-dom-webpack@{react_version}"
+          ],
+          [
+            "npx",
+            "--yes",
+            "vinext@latest",
+            "init",
+            "--platform=cloudflare",
+            "--cdn-cache=none",
+            "--data-cache=none",
+            "--image-optimization=none"
+          ]
+        ],
+        "package_scripts": {
+          "cloudflare:check": "vinext check && npm run deploy:vinext -- --dry-run",
+          "cloudflare:verify": "vinext check && npm run build:vinext && npm run deploy:vinext -- --dry-run && next typegen",
+          "cloudflare:deploy": "npm run deploy:vinext && next typegen"
+        },
+        "agent_rules": "templates/addons/cloudflare-workers/profiles/nodejs-front/AGENT_RULES.md",
+        "node_requirement_packages": [
+          "vinext"
+        ],
+        "verify_commands": [
+          [
+            "npm",
+            "run",
+            "cloudflare:check"
+          ]
+        ],
+        "docs_copy": [
+          {
+            "path": "templates/addons/cloudflare-workers/docs/CLOUDFLARE_WORKERS_INTEGRATION_WORKFLOW.md",
+            "destination": "addons/cloudflare-workers",
+            "mode": "file"
+          },
+          {
+            "path": "templates/addons/cloudflare-workers/profiles/nodejs-front/docs/CLOUDFLARE_WORKERS_NODEJS_GUIDE.md",
+            "destination": "addons/cloudflare-workers",
+            "mode": "file"
+          }
+        ]
+      }
+    }
+  }
+}

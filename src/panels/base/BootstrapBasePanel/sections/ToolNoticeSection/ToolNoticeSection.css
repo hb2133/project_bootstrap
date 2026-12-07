@@ -1,0 +1,67 @@
+/* 높이 0에서 내용 높이까지 펼쳐지며 올라오고, 같은 길로 내려간다. */
+.ToolNotice
+{
+    display: grid; grid-template-rows: 0fr; opacity: 0;
+    transition: grid-template-rows .32s cubic-bezier(.2, .8, .2, 1), opacity .22s ease;
+}
+.ToolNotice[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+.ToolNotice__clip { min-height: 0; overflow: hidden; }
+.ToolNotice__card
+{
+    position: relative; display: flex; align-items: center; gap: 12px; width: 660px; min-height: 60px;
+    margin: 6px auto 14px; padding: 10px 12px 10px 16px; border-radius: var(--radius-lg); overflow: hidden;
+    background: var(--warn-tint); box-shadow: 0 0 0 1px var(--warn-line); color: var(--ink);
+    transform: translateY(14px);
+    transition: transform .32s cubic-bezier(.2, .8, .2, 1), background-color .22s ease, box-shadow .22s ease;
+}
+.ToolNotice[data-open="true"] .ToolNotice__card { transform: none; }
+.ToolNotice__card[data-mode="Installing"] { background: var(--card); box-shadow: var(--shadow-card); }
+.ToolNotice__card[data-mode="Done"] { background: var(--ok-tint); box-shadow: none; }
+.ToolNotice__card[data-mode="Failed"] { background: var(--err-tint); box-shadow: none; }
+
+.ToolNotice__icon { flex: none; width: 18px; height: 18px; color: var(--warn); }
+.ToolNotice__card[data-mode="Done"] .ToolNotice__icon { color: var(--ok); }
+.ToolNotice__card[data-mode="Failed"] .ToolNotice__icon { color: var(--err); }
+.ToolNotice__spinner
+{
+    flex: none; width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--accent-ring); border-top-color: var(--accent); animation: Spin .8s linear infinite;
+}
+
+.ToolNotice__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ToolNotice__message { font-size: 14px; font-weight: 600; letter-spacing: -.005em; }
+.ToolNotice__detail
+{
+    font-size: var(--text-xs); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: text;
+}
+.ToolNotice__card[data-mode="Installing"] .ToolNotice__detail { font-family: var(--font-mono); font-size: 12px; }
+
+/* 진행률을 알면 그만큼 채우고, 모르면 움직이는 줄로 진행 중임만 알린다. */
+.ToolNotice__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line); overflow: hidden; }
+.ToolNotice__bar i { display: block; height: 100%; background: var(--accent); transition: width .25s linear; }
+.ToolNotice__bar[data-determinate="false"]::after
+{
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; border-radius: 999px;
+    background: var(--accent); animation: Indeterminate 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .ToolNotice, .ToolNotice__card { transition: none; }
+}
+
+/* 안내 안의 버튼은 안내의 색을 따른다. 초록 주 버튼이 주황이나 빨강 바탕 위에 놓이면 서로 겉돈다. */
+.ToolNotice__card[data-mode="Missing"] { --notice-tone: var(--warn); --notice-line: var(--warn-line); }
+.ToolNotice__card[data-mode="Failed"] { --notice-tone: var(--err); --notice-line: color-mix(in srgb, var(--err) 30%, transparent); }
+.ToolNotice__card[data-mode="Missing"] .Btn,
+.ToolNotice__card[data-mode="Failed"] .Btn { background: var(--card); color: var(--notice-tone); box-shadow: 0 0 0 1px var(--notice-line); }
+.ToolNotice__card[data-mode="Missing"] .Btn:hover:not(:disabled),
+.ToolNotice__card[data-mode="Failed"] .Btn:hover:not(:disabled) { background: color-mix(in srgb, var(--notice-tone) 6%, var(--card)); }
+.ToolNotice__card[data-mode="Missing"] .Btn--primary,
+.ToolNotice__card[data-mode="Failed"] .Btn--primary { background: var(--notice-tone); color: var(--btn-text); box-shadow: none; }
+.ToolNotice__card[data-mode="Missing"] .Btn--primary:hover:not(:disabled),
+.ToolNotice__card[data-mode="Failed"] .Btn--primary:hover:not(:disabled) { background: color-mix(in srgb, var(--notice-tone) 88%, #000); }
+.ToolNotice__card[data-mode="Missing"] .Btn--ghost,
+.ToolNotice__card[data-mode="Failed"] .Btn--ghost { background: transparent; box-shadow: none; }
+.ToolNotice__card[data-mode="Missing"] .Btn--ghost:hover:not(:disabled),
+.ToolNotice__card[data-mode="Failed"] .Btn--ghost:hover:not(:disabled) { background: color-mix(in srgb, var(--notice-tone) 10%, transparent); }

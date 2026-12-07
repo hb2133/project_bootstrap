@@ -1,0 +1,30 @@
+.TypePicker__heading { font-size: var(--text-title); line-height: 1.25; font-weight: 700; letter-spacing: -.03em; }
+.TypePicker__question { margin-top: 4px; color: var(--ink-2); font-size: var(--text-lg); }
+.TypePicker__tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.TypePicker__tile
+{
+    position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+    padding: 13px 14px 12px; min-height: 94px; border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-card);
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.TypePicker__tile:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(27, 31, 58, .07), 0 0 0 1px var(--line-2); }
+.TypePicker__icon { width: 24px; height: 24px; color: var(--ink-2); margin-bottom: auto; }
+.TypePicker__label { margin-top: 12px; font-size: var(--text-md); font-weight: 650; letter-spacing: -.01em; }
+.TypePicker__tech { font-size: var(--text-xs); color: var(--ink-3); }
+.TypePicker__tick
+{
+    position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent); color: #fff; display: none; place-items: center;
+}
+.TypePicker__tick svg { width: 10px; height: 10px; }
+.TypePicker__tile[aria-checked="true"] { background: var(--accent-tint); box-shadow: 0 0 0 1.5px var(--accent); transform: none; }
+.TypePicker__tile[aria-checked="true"] .TypePicker__icon { color: var(--accent); }
+.TypePicker__tile[aria-checked="true"] .TypePicker__tech { color: var(--ink-2); }
+.TypePicker__tile[aria-checked="true"] .TypePicker__tick { display: grid; }
+.TypePicker__tile:focus-visible { box-shadow: 0 0 0 1.5px var(--accent), 0 0 0 5px var(--accent-ring); }
+.TypePicker__notice
+{
+    display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 14px; border-radius: 12px;
+    background: var(--warn-tint); box-shadow: 0 0 0 1px var(--warn-line); color: var(--ink); font-size: 14px;
+    word-break: break-all; user-select: text;
+}

@@ -1,0 +1,4 @@
+# 어느 PC에서 받아도 파일의 줄 끝이 같게 한다 (LF).
+# Windows의 Git은 기본 설정에서 받을 때 줄 끝을 CRLF로 바꾼다. 그러면 templates의 문서와 시작 코드가
+# CRLF로 새 프로젝트에 들어가고, 줄 끝을 보는 테스트가 실패한다.
+* text=auto eol=lf

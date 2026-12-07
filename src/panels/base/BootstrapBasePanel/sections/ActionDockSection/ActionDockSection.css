@@ -1,0 +1,18 @@
+.ActionDock { position: relative; display: flex; align-items: center; gap: 10px; height: 68px; padding: 0 28px; box-shadow: 0 -1px 0 var(--line); }
+.ActionDock__grow { flex: 1; min-width: 0; font-size: 14px; color: var(--ink-2); }
+.ActionDock__progress { color: var(--ink); font-weight: 600; }
+.ActionDock__bar { height: 3px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 8px; max-width: 360px; }
+.ActionDock__bar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; transition: width .35s ease; }
+.ActionDock__command
+{
+    position: absolute; left: 28px; bottom: 76px; z-index: 30; width: 560px; padding: 14px 14px 14px 16px;
+    border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-pop); animation: Rise .16s ease both;
+}
+.ActionDock__commandTitle { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.ActionDock__commandLine { display: flex; align-items: flex-start; gap: 10px; }
+.ActionDock__commandLine code { flex: 1; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; word-break: break-all; user-select: text; }
+.ActionDock__toast
+{
+    position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 60; padding: 8px 14px; border-radius: 999px;
+    background: var(--term); color: var(--term-text); font-size: var(--text-sm); white-space: nowrap; pointer-events: none; animation: Fade .2s ease both;
+}

@@ -1,0 +1,60 @@
+// A sample command Manager. tests/starter_code.test.ts puts it into a scaffolded Electron project
+// as src/managers/command/echo_command_manager/EchoCommandManager.ts, the way an app would add its own.
+import { CommandManager } from '@/managers/command/CommandManager';
+import type { CommandTable } from '@/managers/command/CommandManagerTypes';
+
+export class EchoCommandManager extends CommandManager
+{
+    private Calls = 0;
+
+    public readonly Commands: CommandTable = {
+        Repeat: {
+            Summary: 'Repeats the text.',
+            Args: {
+                Text: { Kind: 'string', Summary: 'The text.' },
+                Times: { Kind: 'number', Summary: 'How many times.' },
+            },
+            Run: (Args) => this.Repeat(Args.Text as string, Args.Times as number),
+        },
+        Count: {
+            Summary: 'Tells how many times Repeat ran.',
+            Args: {},
+            Run: async () => this.Calls,
+        },
+        Keep: {
+            Summary: 'Gives the value back.',
+            Args: {
+                Value: { Kind: 'json', Summary: 'Any value.' },
+                IsLoud: { Kind: 'boolean', Summary: 'A flag.', IsOptional: true },
+            },
+            Run: (Args) => ({ Value: Args.Value, IsLoud: Args.IsLoud ?? null, HasIsLoud: 'IsLoud' in Args }),
+        },
+        Nothing: {
+            Summary: 'Returns nothing.',
+            Args: {},
+            Run: () => undefined,
+        },
+        Fail: {
+            Summary: 'Always fails.',
+            Args: {},
+            Run: () =>
+            {
+                throw new Error('failed on purpose');
+            },
+        },
+    };
+
+    public Repeat(Text: string, Times: number): string
+    {
+        this.Calls += 1;
+        this.Emit('EchoCommandManager.Repeated', { Text, Calls: this.Calls });
+
+        return Text.repeat(Times);
+    }
+
+    // Not in Commands. A command must not reach it.
+    public Hidden(): string
+    {
+        return 'hidden';
+    }
+}

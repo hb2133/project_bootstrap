@@ -1,0 +1,2 @@
+.AppShell { position: relative; height: 100%; background: var(--paper); color: var(--ink); }
+.AppShell__body { position: relative; height: 100%; min-height: 0; }

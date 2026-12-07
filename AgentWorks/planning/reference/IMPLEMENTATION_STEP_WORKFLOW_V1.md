@@ -14,29 +14,25 @@
 
 ## 3) Step 개요
 ### Step 0. Platform Entry Bootstrap
-- 각 플랫폼의 실제 진입점과 shell 연결을 먼저 만든다.
+- 프레임워크 초기화를 켜고 새 폴더에 만든 프로젝트에는 진입점과 shell 연결이 시작 코드에 들어 있다. 새로 만들지 않고, 들어 있는 연결이 도는지 확인한다. 들어 있지 않으면 architecture rules 문서의 App-Level 구조대로 먼저 잇는다.
 - 현재 프로젝트가 어떤 `BasePanel`을 첫 화면으로 마운트할지 정한다.
 - 이 단계는 platform-specific이지만, 원칙은 공통이다.
 
 핵심 작업:
-- 앱 진입 파일과 shell 연결
-- 첫 `BasePanel` 연결
-- navigation / panel_layer host 진입 연결
+- 시작 코드의 진입 파일과 shell 연결 확인
+- 첫 `BasePanel`의 이름과 끼울 자리 확인 (root 파일은 Step 1에서 만든다)
 - 전역 design / config / localization 진입 확인
 
 예시 메모:
-- Node / Next.js: `page.tsx`, `layout.tsx`, `AppShell`
-- Flutter: `main.dart`, `app_router.dart`, `AppShell`
-- WXT: `entrypoints/*`, `AppShell`
-- Electron: `main.ts`, `preload.ts`, `frontend main`, `AppShell`
+- Electron: `main.ts`, `preload.ts`, `app/desktop`의 파일은 시작 코드 그대로 둔다. 첫 `BasePanel`은 `App.tsx`가 `AppShell` 안에 넣는다.
 
 이 Step에서 하지 않는 일:
 - 세부 section 상호작용 구현
 - manager 추출
 
 완료 기준:
-- 앱이 첫 panel까지 진입한다.
-- shell, navigation, panel_layer host가 최소 연결된다.
+- 앱이 `AppShell`까지 뜬다.
+- 첫 `BasePanel`을 끼울 자리가 정해져 있다.
 
 ### Step 1. Panel / Section Skeleton
 - planning Step 1에서 만든 panel 폴더와 html 결과를 바탕으로 panel / section 뼈대를 만든다.
@@ -44,6 +40,8 @@
 
 핵심 작업:
 - `BasePanel` / `LayeredPanel` root 파일 생성
+- `controller/`에 Controller의 최소 골격 생성 (로직은 Step 2에서 채운다)
+- 첫 `BasePanel`을 Step 0에서 확인한 자리에 끼움
 - `sections/` 뼈대 생성
 - html 구조 반영
 - section 순서와 배치 반영
@@ -64,13 +62,15 @@
 
 핵심 작업:
 - controller 구현
-- action 분리
-- section 이벤트 연결
+- 화면이 하는 일(동사)마다 action을 만들고 등록표에 모으기
+- section 이벤트를 UIStateEdit의 setter나 묶인 action에 연결
 - panel 전환 처리
 - layered panel open / close / completion 처리
+- 이 단계의 동작에 꼭 필요한 manager 만들기. 기준 데이터를 읽는 데이터 manager, action이 외부 연동을 쓸 때 거치는 외부 연동형 manager처럼, architecture rules 문서의 manager 유형에 해당하고 manager가 아니면 둘 곳이 없는 책임이 그렇다.
+- 주인이 하나로 정해지지 않는 자료형은 처음부터 `define`에 둔다.
 
 이 Step에서 하지 않는 일:
-- 반복 책임을 성급하게 manager로 올리기
+- 여러 panel에 겹친 책임을 한곳으로 모으기 (Step 3에서 한다)
 - 구조가 안 닫힌 section을 다시 뜯기
 
 완료 기준:
@@ -79,20 +79,21 @@
 - controller 책임 범위가 드러난다.
 
 ### Step 3. Manager Extraction
-- planning Step 3 결과를 바탕으로 반복되는 비시각 책임만 manager로 올린다.
+- planning Step 3 결과를 바탕으로 architecture rules 문서의 manager 유형에 해당하는 책임만 manager로 올린다.
 - 이 단계는 구현 마무리 단계이지, 시작 단계가 아니다.
 
 핵심 작업:
-- 반복 책임 확인
+- 여러 panel에 겹친 책임과 유형 확인
 - manager 생성
-- panel/controller에서 manager 호출로 정리
+- action에서 manager 호출로 정리
+- 한 panel이나 manager의 Types에 남아 있는, 주인이 하나로 정해지지 않는 자료형을 `define`으로 옮김
 
 이 Step에서 하지 않는 일:
 - panel 문맥에 강하게 묶인 로직까지 억지로 공용화
-- 단일 panel 전용 책임의 조기 추상화
+- 어느 유형에도 해당하지 않는 책임의 조기 추상화
 
 완료 기준:
-- 공용으로 올라갈 책임만 manager가 된다.
+- architecture rules 문서의 manager 유형에 해당하는 책임만 manager가 된다.
 - panel과 manager 책임이 분리된다.
 
 ## 4) 플랫폼 문서와의 관계
@@ -107,6 +108,7 @@
 - Step 1이 닫히기 전에는 Step 2를 깊게 진행하지 않는다.
 - Step 2가 닫히기 전에는 Step 3를 시작하지 않는다.
 - 예외가 필요하면 그 이유를 문서에 남긴다.
+- 어느 Step에서든 manager나 `core`에 넣은 것이 있으면 그 작업을 마칠 때 사용자에게 보고한다.
 
 ## 6) 리뷰 연결 원칙
 - 리뷰도 현재 구현 step에 맞춰 집중한다.

@@ -1,0 +1,4 @@
+// The list with one Manager registered, the way an app would write it. Replaces the empty list of the starter code in the probe.
+import { EchoManager } from '@/managers/process_bridge/echo_manager/EchoManager';
+
+export const ProcessBridgeManagerMap = { EchoManager };

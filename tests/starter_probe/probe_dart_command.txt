@@ -1,0 +1,82 @@
+// Runs the command family of the Flutter desktop starter code without Flutter and prints what it did as JSON.
+// tests/starter_code.test.ts copies this into a scaffolded project as bin/probe_command.dart, next to a sample command Manager and a list that registers it,
+// and compares the output with the TypeScript probe's (probe_ts_command.txt). The cases and their names are the same.
+// The channel, the screen operator and the entry files need Flutter, so this probe hands requests to the family directly.
+import 'dart:convert';
+
+import 'package:{project_name}/managers/command/command_arguments.dart';
+import 'package:{project_name}/managers/command/command_call.dart';
+import 'package:{project_name}/managers/manager_events.dart';
+
+final Map<String, Object?> Results = <String, Object?>{};
+final List<Object?> Seen = <Object?>[];
+
+Future<Map<String, Object?>> Run(Object? Name, [Object? Args])
+{
+  return AnswerCommandRequest(<String, Object?>{'Kind': 'Run', 'Name': Name, 'Args': Args});
+}
+
+Map<String, Object?> Parse(List<String> Tokens)
+{
+  final Parsed = ParseCommandArguments(Tokens);
+
+  return Parsed.Request == null
+      ? <String, Object?>{'Kind': 'Usage', 'Message': Parsed.UsageMessage}
+      : <String, Object?>{'Kind': 'Request', 'Request': Parsed.Request, 'IsStandalone': Parsed.IsStandalone};
+}
+
+Future<void> main() async
+{
+  SubscribeManagerEvent<Object?>('EchoCommandManager.Repeated', (Payload) => Seen.add(<Object?>['EchoCommandManager.Repeated', Payload]));
+
+  // The list is taken from the registered Managers. The name starts with the key of the list without "CommandManager".
+  Results['list.names'] = ListCommands().map((Item) => Item['Name']).toList();
+  Results['list.item'] = ListCommands().firstWhere((Item) => Item['Name'] == 'Echo.Keep');
+  Results['list.request'] = jsonEncode(await AnswerCommandRequest(<String, Object?>{'Kind': 'List'})) == jsonEncode(<String, Object?>{'Ok': true, 'Result': ListCommands()});
+
+  Results['run.result'] = await Run('Echo.Repeat', <String, Object?>{'Text': 'ab', 'Times': 2});
+  // Arguments given on the command line arrive as text.
+  Results['run.numberFromText'] = await Run('Echo.Repeat', <String, Object?>{'Text': 'ab', 'Times': '3'});
+  Results['run.async'] = await Run('Echo.Count');
+  Results['run.jsonFromText'] = await Run('Echo.Keep', <String, Object?>{'Value': '{"A":[1,2]}', 'IsLoud': 'true'});
+  Results['run.jsonAsValue'] = await Run('Echo.Keep', <String, Object?>{'Value': <String, Object?>{'A': 1}, 'IsLoud': false});
+  Results['run.optionalLeftOut'] = await Run('Echo.Keep', <String, Object?>{'Value': 1});
+  Results['run.noArgsGiven'] = await Run('Echo.Count', null);
+  Results['run.noResult'] = await Run('Echo.Nothing');
+  Results['run.throws'] = await Run('Echo.Fail');
+  Results['event.seen'] = Seen;
+
+  Results['refuse.unknownCommand'] = await Run('Echo.Nope');
+  Results['refuse.unknownGroup'] = await Run('Nope.Repeat', <String, Object?>{'Text': 'a', 'Times': 1});
+  Results['refuse.noGroup'] = await Run('Repeat', <String, Object?>{'Text': 'a', 'Times': 1});
+  Results['refuse.fullManagerName'] = await Run('EchoCommandManager.Repeat', <String, Object?>{'Text': 'a', 'Times': 1});
+  Results['refuse.notACommand'] = await Run('Echo.Hidden');
+  Results['refuse.inherited'] = await Run('Echo.Emit');
+  Results['refuse.prototypeName'] = await Run('Echo.constructor');
+  Results['refuse.missingArg'] = await Run('Echo.Repeat', <String, Object?>{'Text': 'a'});
+  Results['refuse.unknownArg'] = await Run('Echo.Repeat', <String, Object?>{'Text': 'a', 'Times': 1, 'Extra': 1});
+  Results['refuse.wrongKind'] = await Run('Echo.Repeat', <String, Object?>{'Text': 'a', 'Times': 'x'});
+  Results['refuse.textMustBeText'] = await Run('Echo.Repeat', <String, Object?>{'Text': 1, 'Times': 1});
+  Results['refuse.badBoolean'] = await Run('Echo.Keep', <String, Object?>{'Value': 1, 'IsLoud': 'yes'});
+  Results['refuse.badJson'] = await Run('Echo.Keep', <String, Object?>{'Value': '{'});
+  Results['refuse.argsNotObject'] = await Run('Echo.Count', <Object?>[1]);
+  Results['refuse.nameNotText'] = await Run(1);
+  Results['refuse.notARequest'] = await AnswerCommandRequest('Echo.Count');
+  Results['refuse.nothing'] = await AnswerCommandRequest(null);
+
+  Results['parse.list'] = Parse(<String>['--list']);
+  Results['parse.run'] = Parse(<String>['Echo.Repeat', '--Text', 'two words', '--Times', '2']);
+  Results['parse.valueLooksLikeFlag'] = Parse(<String>['Echo.Repeat', '--Text', '--x']);
+  Results['parse.flagEatsNoFlag'] = Parse(<String>['Echo.Repeat', '--Text', '--standalone']);
+  Results['parse.dashesAfterEquals'] = Parse(<String>['Echo.Repeat', '--Text=--x']);
+  Results['parse.equalsForm'] = Parse(<String>['Echo.Repeat', '--Text=a=b', '--Times=2', '--standalone']);
+  Results['parse.emptyAfterEquals'] = Parse(<String>['Echo.Repeat', '--Text=']);
+  Results['parse.json'] = Parse(<String>['Echo.Keep', '--json', '{"Value":[1],"IsLoud":true}', '--IsLoud', 'false']);
+  Results['parse.standalone'] = Parse(<String>['--standalone', 'Echo.Count']);
+  Results['parse.noName'] = Parse(<String>[]);
+  Results['parse.flagWithoutValue'] = Parse(<String>['Echo.Repeat', '--Text']);
+  Results['parse.jsonNotObject'] = Parse(<String>['Echo.Keep', '--json', '[1]']);
+  Results['parse.secondName'] = Parse(<String>['Echo.Count', 'Echo.Repeat']);
+
+  print(jsonEncode(Results));
+}

@@ -1,0 +1,63 @@
+// A sample command Manager. tests/starter_code.test.ts puts it into a scaffolded Flutter desktop project
+// as lib/managers/command/echo_command_manager/echo_command_manager.dart, the way an app would add its own.
+import 'package:{project_name}/managers/command/command_manager.dart';
+import 'package:{project_name}/managers/command/command_manager_types.dart';
+
+class EchoCommandManager extends CommandManager
+{
+  static final EchoCommandManager Instance = EchoCommandManager();
+
+  int _Calls = 0;
+
+  @override
+  CommandTable get Commands
+  {
+    return <String, CommandSpec>{
+      'Repeat': CommandSpec(
+        Summary: 'Repeats the text.',
+        Args: const <String, CommandArgSpec>{
+          'Text': CommandArgSpec(Kind: CommandArgKind.Text, Summary: 'The text.'),
+          'Times': CommandArgSpec(Kind: CommandArgKind.Number, Summary: 'How many times.'),
+        },
+        Run: (Map<String, Object?> Args) => Repeat(Args['Text'] as String, (Args['Times'] as num).toInt()),
+      ),
+      'Count': CommandSpec(
+        Summary: 'Tells how many times Repeat ran.',
+        Args: const <String, CommandArgSpec>{},
+        Run: (Map<String, Object?> Args) async => _Calls,
+      ),
+      'Keep': CommandSpec(
+        Summary: 'Gives the value back.',
+        Args: const <String, CommandArgSpec>{
+          'Value': CommandArgSpec(Kind: CommandArgKind.Json, Summary: 'Any value.'),
+          'IsLoud': CommandArgSpec(Kind: CommandArgKind.Flag, Summary: 'A flag.', IsOptional: true),
+        },
+        Run: (Map<String, Object?> Args) => <String, Object?>{'Value': Args['Value'], 'IsLoud': Args['IsLoud'], 'HasIsLoud': Args.containsKey('IsLoud')},
+      ),
+      'Nothing': CommandSpec(
+        Summary: 'Returns nothing.',
+        Args: const <String, CommandArgSpec>{},
+        Run: (Map<String, Object?> Args) => null,
+      ),
+      'Fail': CommandSpec(
+        Summary: 'Always fails.',
+        Args: const <String, CommandArgSpec>{},
+        Run: (Map<String, Object?> Args) => throw const CommandError('failed on purpose'),
+      ),
+    };
+  }
+
+  String Repeat(String Words, int Times)
+  {
+    _Calls += 1;
+    Emit('EchoCommandManager.Repeated', <String, Object?>{'Text': Words, 'Calls': _Calls});
+
+    return Words * Times;
+  }
+
+  // Not in Commands. A command must not reach it.
+  String Hidden()
+  {
+    return 'hidden';
+  }
+}

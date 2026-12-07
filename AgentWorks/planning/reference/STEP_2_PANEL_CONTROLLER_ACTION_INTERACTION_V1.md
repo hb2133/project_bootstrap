@@ -35,8 +35,8 @@ planning/PANELS/<panel_name>/
 - 상태 변화 소유 범위
 
 ### 4-2) `actions_plan.md`
-- controller가 위임할 action 후보
-- action별 입력 / 결과
+- 화면이 하는 일(동사)마다 action 후보 (이름은 동작-대상: `CreateProject`)
+- action별 입력 객체 / 결과 (Success의 값, Fail의 까닭)
 - 외부 호출이나 비시각 처리 후보
 
 ### 4-3) `interaction_plan.md`
@@ -53,5 +53,5 @@ planning/PANELS/<panel_name>/
 - interaction 흐름이 적혀 있다.
 
 ## 6) 이 단계에서 하지 않는 일
-- 공용 manager 최종 확정
+- manager 최종 확정
 - 구현 코드 작성

@@ -1,0 +1,5 @@
+// The list with one command Manager registered, the way an app would write it. Replaces the list of the starter code in the probe,
+// because the Manager the starter code registers (ScreenCommandManager) needs a window.
+import { EchoCommandManager } from '@/managers/command/echo_command_manager/EchoCommandManager';
+
+export const CommandManagerMap = { EchoCommandManager };

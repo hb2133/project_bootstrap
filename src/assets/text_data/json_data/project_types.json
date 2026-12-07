@@ -1,0 +1,763 @@
+{
+  "nodejs-front": {
+    "scaffold_dirs": [
+      "src/app/navigation",
+      "src/app/panel_layer",
+      "src/app/shell",
+      "src/core/config",
+      "src/core/infra",
+      "src/core/localization",
+      "src/core/services",
+      "src/define",
+      "src/design",
+      "src/managers",
+      "src/panels/base",
+      "src/panels/layered"
+    ],
+    "scaffold_files": [
+      {
+        "path": "src/app/layout.tsx",
+        "content": "import type { Metadata } from 'next';\nimport type { ReactNode } from 'react';\nimport { AppShell } from '@/app/shell/AppShell';\nimport { Strings } from '@/core/localization/Strings';\nimport './globals.css';\n\nexport const metadata: Metadata = {\n    title: Strings.App.Title,\n};\n\nexport default function RootLayout(Props: { children: ReactNode })\n{\n    return (\n        <html lang={Strings.App.Locale}>\n            <body>\n                <AppShell>{Props.children}</AppShell>\n            </body>\n        </html>\n    );\n}\n"
+      },
+      {
+        "path": "src/app/page.tsx",
+        "content": "import { Strings } from '@/core/localization/Strings';\n\n// TODO: 자리 표시 대신 첫 BasePanel을 여기서 돌려준다.\nexport default function Home()\n{\n    return (\n        <main>\n            <h1>{Strings.Shell.Heading}</h1>\n            <p>{Strings.Shell.Description}</p>\n        </main>\n    );\n}\n"
+      },
+      {
+        "path": "src/app/navigation/AppNavigator.ts",
+        "content": "export type AppRouteIntent = {\n    PanelId: string;\n    Payload?: unknown;\n};\n\nexport class AppNavigator\n{\n    public Navigate(Intent: AppRouteIntent): void\n    {\n        void Intent;\n    }\n}\n"
+      },
+      {
+        "path": "src/app/panel_layer/PanelLayerHost.tsx",
+        "content": "import type { PropsWithChildren } from 'react';\n\nexport function PanelLayerHost(Props: PropsWithChildren)\n{\n    return <>{Props.children}</>;\n}\n"
+      },
+      {
+        "path": "src/app/panel_layer/PanelLayerTypes.ts",
+        "content": "// layered stack의 자료형. stack의 주인은 BasePanel의 Controller이고, PanelLayerHost가 그린다.\n// 여기에 한 번만 선언한다. Panel 안에 다시 선언하지 않는다.\n\nexport type LayeredPanelPhase =\n    | 'entering'\n    | 'visible'\n    | 'closing';\n\nexport type LayeredCloseReason =\n    | 'confirm'\n    | 'cancel'\n    | 'backdrop'\n    | 'escape'\n    | 'external'\n    | 'replace';\n\nexport interface LayeredPanelEntry<TPayload = unknown, TResult = unknown>\n{\n    PanelId: string;\n    Phase: LayeredPanelPhase;\n    Payload?: TPayload;\n    // 적지 않으면 dismiss할 수 있다는 뜻이다.\n    Dismissible?: boolean;\n    AnchorMetadata?: unknown;\n    OnComplete?: (Result: TResult) => void;\n    OnRequestClose?: (Reason: LayeredCloseReason) => void;\n}\n"
+      },
+      {
+        "path": "src/app/shell/AppShell.tsx",
+        "content": "import type { PropsWithChildren } from 'react';\n\n// route가 바뀌어도 남는 껍데기. layout.tsx가 올리고, 각 page가 그 안에 BasePanel을 넣는다.\nexport function AppShell(Props: PropsWithChildren)\n{\n    return <>{Props.children}</>;\n}\n"
+      },
+      {
+        "path": "src/core/config/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/core/infra/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/core/localization/Strings.ts",
+        "content": "// 사용자에게 보이는 글자는 쓰는 자리가 아니라 여기에 적는다. Section은 이 파일을 읽지 않는다. Controller가 읽어서 내려준다.\nexport const Strings = {\n    App: {\n        Title: '{project_name}',\n        Locale: 'en',\n    },\n    Shell: {\n        Heading: 'AppShell',\n        Description: 'Panel-Section bootstrap shell.',\n    },\n};\n"
+      },
+      {
+        "path": "src/core/services/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/design/GlobalDesign.global.tsx",
+        "content": "// TODO: 전역 디자인 토큰과 스타일을 여기에 정의한다.\n"
+      },
+      {
+        "path": "src/managers/Manager.ts",
+        "content_file": "templates/starter/typescript/managers/Manager.ts"
+      },
+      {
+        "path": "src/managers/ManagerTypes.ts",
+        "content_file": "templates/starter/typescript/managers/ManagerTypes.ts"
+      },
+      {
+        "path": "src/managers/data/DataTableRecord.ts",
+        "content_file": "templates/starter/typescript/managers/data/DataTableRecord.ts"
+      },
+      {
+        "path": "src/managers/data/DataTableRow.ts",
+        "content_file": "templates/starter/typescript/managers/data/DataTableRow.ts"
+      },
+      {
+        "path": "src/managers/data/DataTable.ts",
+        "content_file": "templates/starter/typescript/managers/data/DataTable.ts"
+      },
+      {
+        "path": "src/managers/data/DataTableManager.ts",
+        "content_file": "templates/starter/typescript/managers/data/DataTableManager.ts"
+      },
+      {
+        "path": "src/managers/data/JsonDataManager.ts",
+        "content_file": "templates/starter/typescript/managers/data/JsonDataManager.ts"
+      },
+      {
+        "path": "src/define/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/panels/base/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/panels/layered/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/panels/Action.ts",
+        "content_file": "templates/starter/typescript/panels/Action.ts"
+      },
+      {
+        "path": "src/panels/ActionTypes.ts",
+        "content_file": "templates/starter/typescript/panels/ActionTypes.ts"
+      },
+      {
+        "path": "src/assets/text_data/table/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/assets/text_data/json_data/.gitkeep",
+        "content": ""
+      }
+    ],
+    "node_requirement_packages": [
+      "next"
+    ],
+    "node_minimum": "20.19.0"
+  },
+  "wxt-browser-extension": {
+    "scaffold_dirs": [
+      "src/app/navigation",
+      "src/app/panel_layer",
+      "src/app/shell",
+      "src/core/config",
+      "src/core/infra",
+      "src/core/localization",
+      "src/core/services",
+      "src/define",
+      "src/design",
+      "src/managers",
+      "src/panels/base",
+      "src/panels/layered"
+    ],
+    "scaffold_files": [
+      {
+        "path": ".env",
+        "content": ""
+      },
+      {
+        "path": ".env.publish",
+        "content": ""
+      },
+      {
+        "path": "web-ext.config.ts",
+        "content": "import { defineWebExtConfig } from 'wxt';\n\nexport default defineWebExtConfig({\n});\n"
+      },
+      {
+        "path": "src/app.config.ts",
+        "content": "import { defineAppConfig } from '#imports';\n\nexport default defineAppConfig({\n});\n"
+      },
+      {
+        "path": "src/app/navigation/AppNavigator.ts",
+        "content": "export type AppRouteIntent = {\n    PanelId: string;\n    Payload?: unknown;\n};\n\nexport class AppNavigator\n{\n    public Navigate(Intent: AppRouteIntent): void\n    {\n        void Intent;\n    }\n}\n"
+      },
+      {
+        "path": "src/app/panel_layer/PanelLayerHost.tsx",
+        "content": "import type { PropsWithChildren } from 'react';\n\nexport function PanelLayerHost(Props: PropsWithChildren)\n{\n    return <>{Props.children}</>;\n}\n"
+      },
+      {
+        "path": "src/app/panel_layer/PanelLayerTypes.ts",
+        "content": "// layered stack의 자료형. stack의 주인은 BasePanel의 Controller이고, PanelLayerHost가 그린다.\n// 여기에 한 번만 선언한다. Panel 안에 다시 선언하지 않는다.\n\nexport type LayeredPanelPhase =\n    | 'entering'\n    | 'visible'\n    | 'closing';\n\nexport type LayeredCloseReason =\n    | 'confirm'\n    | 'cancel'\n    | 'backdrop'\n    | 'escape'\n    | 'external'\n    | 'replace';\n\nexport interface LayeredPanelEntry<TPayload = unknown, TResult = unknown>\n{\n    PanelId: string;\n    Phase: LayeredPanelPhase;\n    Payload?: TPayload;\n    // 적지 않으면 dismiss할 수 있다는 뜻이다.\n    Dismissible?: boolean;\n    AnchorMetadata?: unknown;\n    OnComplete?: (Result: TResult) => void;\n    OnRequestClose?: (Reason: LayeredCloseReason) => void;\n}\n"
+      },
+      {
+        "path": "src/app/shell/AppShell.tsx",
+        "content": "import type { PropsWithChildren } from 'react';\nimport { Strings } from '@/core/localization/Strings';\n\n// 화면을 감싸는 껍데기. 입구가 첫 BasePanel을 그 안에 넣는다. 그 전까지는 자리 표시를 보여 준다.\nexport function AppShell(Props: PropsWithChildren)\n{\n    if (Props.children == null)\n    {\n        return (\n            <main>\n                <h1>{Strings.Shell.Heading}</h1>\n                <p>{Strings.Shell.Description}</p>\n            </main>\n        );\n    }\n\n    return <>{Props.children}</>;\n}\n"
+      },
+      {
+        "path": "src/core/config/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/core/infra/ProcessBridgeContract.ts",
+        "content_file": "templates/starter/wxt/core/infra/ProcessBridgeContract.ts"
+      },
+      {
+        "path": "src/core/infra/ProcessBridgeClient.ts",
+        "content_file": "templates/starter/wxt/core/infra/ProcessBridgeClient.ts"
+      },
+      {
+        "path": "src/core/infra/ProcessBridgeHost.ts",
+        "content_file": "templates/starter/wxt/core/infra/ProcessBridgeHost.ts"
+      },
+      {
+        "path": "src/core/localization/Strings.ts",
+        "content": "// 사용자에게 보이는 글자는 쓰는 자리가 아니라 여기에 적는다. Section은 이 파일을 읽지 않는다. Controller가 읽어서 내려준다.\nexport const Strings = {\n    Shell: {\n        Heading: 'AppShell',\n        Description: 'Panel-Section bootstrap shell.',\n    },\n};\n"
+      },
+      {
+        "path": "src/core/services/CsvParser.ts",
+        "content_file": "templates/starter/typescript/core/services/CsvParser.ts"
+      },
+      {
+        "path": "src/design/GlobalDesign.global.tsx",
+        "content": "// TODO: 전역 디자인 토큰과 스타일을 여기에 정의한다.\n"
+      },
+      {
+        "path": "src/managers/Manager.ts",
+        "content_file": "templates/starter/typescript/managers/Manager.ts"
+      },
+      {
+        "path": "src/managers/ManagerTypes.ts",
+        "content_file": "templates/starter/typescript/managers/ManagerTypes.ts"
+      },
+      {
+        "path": "src/managers/data/DataTableRecord.ts",
+        "content_file": "templates/starter/typescript/managers/data/DataTableRecord.ts"
+      },
+      {
+        "path": "src/managers/data/DataTableRow.ts",
+        "content_file": "templates/starter/typescript/managers/data/DataTableRow.ts"
+      },
+      {
+        "path": "src/managers/data/DataTable.ts",
+        "content_file": "templates/starter/typescript/managers/data/DataTable.ts"
+      },
+      {
+        "path": "src/managers/data/DataTableManager.ts",
+        "content_file": "templates/starter/typescript/managers/data/DataTableManager.ts"
+      },
+      {
+        "path": "src/managers/data/JsonDataManager.ts",
+        "content_file": "templates/starter/typescript/managers/data/JsonDataManager.ts"
+      },
+      {
+        "path": "src/managers/process_bridge/ProcessBridgeManager.ts",
+        "content_file": "templates/starter/process_bridge/ProcessBridgeManager.ts"
+      },
+      {
+        "path": "src/managers/process_bridge/ProcessBridgeManagerMap.ts",
+        "content_file": "templates/starter/process_bridge/ProcessBridgeManagerMap.ts"
+      },
+      {
+        "path": "src/managers/process_bridge/ProcessBridgeCall.ts",
+        "content_file": "templates/starter/process_bridge/ProcessBridgeCall.ts"
+      },
+      {
+        "path": "src/managers/process_bridge/ProcessBridgeRemote.ts",
+        "content_file": "templates/starter/process_bridge/ProcessBridgeRemote.ts"
+      },
+      {
+        "path": "src/managers/process_bridge/RegisterProcessBridge.ts",
+        "content_file": "templates/starter/wxt/managers/process_bridge/RegisterProcessBridge.ts"
+      },
+      {
+        "path": "src/define/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/panels/base/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/panels/layered/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/panels/Action.ts",
+        "content_file": "templates/starter/typescript/panels/Action.ts"
+      },
+      {
+        "path": "src/panels/ActionTypes.ts",
+        "content_file": "templates/starter/typescript/panels/ActionTypes.ts"
+      },
+      {
+        "path": "src/assets/text_data/table/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/assets/text_data/json_data/.gitkeep",
+        "content": ""
+      }
+    ],
+    "node_requirement_packages": [
+      "wxt",
+      "eslint",
+      "typescript-eslint"
+    ],
+    "node_minimum": "22.13.0"
+  },
+  "electron-desktop": {
+    "scaffold_dirs": [
+      "src/app/desktop",
+      "src/app/frontend/navigation",
+      "src/app/frontend/panel_layer",
+      "src/app/frontend/shell",
+      "src/core/config",
+      "src/core/infra",
+      "src/core/localization",
+      "src/core/services",
+      "src/define",
+      "src/design",
+      "src/managers",
+      "src/panels/base",
+      "src/panels/layered"
+    ],
+    "scaffold_files": [
+      {
+        "path": "src/main.ts",
+        "content": "// TODO: Electron의 시작점을 여기서 잇는다. src/app/desktop의 ReadCommandArguments()가 인자를 돌려주면 창을 열지 않고 StartCommandMode(...)에 넘긴다. 아니면 앱이 준비됐을 때 RegisterProcessBridge()와 RegisterCommandChannel()을 부르고, 이어서 CreateMainWindow(...)를 부른다.\n"
+      },
+      {
+        "path": "src/preload.ts",
+        "content_file": "templates/starter/electron/preload.ts"
+      },
+      {
+        "path": "src/index.html",
+        "content": "<!doctype html>\n<html>\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>{project_name}</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n"
+      },
+      {
+        "path": "src/app/desktop/CreateMainWindow.ts",
+        "content": "import { BrowserWindow } from 'electron';\n\nexport type CreateMainWindowOptions = {\n    MainWindowEntry: string;\n    PreloadEntry: string;\n};\n\nexport function CreateMainWindow(Options: CreateMainWindowOptions): BrowserWindow\n{\n    const MainWindow = new BrowserWindow({\n        width: 1280,\n        height: 800,\n        minWidth: 1180,\n        minHeight: 720,\n        show: false,\n        webPreferences: {\n            preload: Options.PreloadEntry,\n        },\n    });\n\n    MainWindow.loadURL(Options.MainWindowEntry);\n    MainWindow.once('ready-to-show', () =>\n    {\n        MainWindow.show();\n    });\n\n    return MainWindow;\n}\n"
+      },
+      {
+        "path": "src/app/desktop/RegisterProcessBridge.ts",
+        "content_file": "templates/starter/electron/app/desktop/RegisterProcessBridge.ts"
+      },
+      {
+        "path": "src/app/desktop/RegisterCommandChannel.ts",
+        "content_file": "templates/starter/electron/app/desktop/RegisterCommandChannel.ts"
+      },
+      {
+        "path": "src/app/desktop/CommandMode.ts",
+        "content_file": "templates/starter/electron/app/desktop/CommandMode.ts"
+      },
+      {
+        "path": "src/app/frontend/main.tsx",
+        "content": "import { createRoot } from 'react-dom/client';\nimport { App } from './App';\n\nconst RootContainer = document.getElementById('root');\n\nif (RootContainer == null)\n{\n    throw new Error('Missing #root container for the Electron frontend.');\n}\n\nconst Root = createRoot(RootContainer);\n\nRoot.render(\n    <App />,\n);\n"
+      },
+      {
+        "path": "src/app/frontend/App.tsx",
+        "content": "import { AppShell } from '@/app/frontend/shell/AppShell';\n\n// TODO: 첫 BasePanel을 AppShell 안에 넣는다.\nexport function App()\n{\n    return <AppShell />;\n}\n"
+      },
+      {
+        "path": "src/app/frontend/navigation/AppNavigator.ts",
+        "content": "export type AppRouteIntent = {\n    PanelId: string;\n    Payload?: unknown;\n};\n\nexport class AppNavigator\n{\n    public Navigate(Intent: AppRouteIntent): void\n    {\n        void Intent;\n    }\n}\n"
+      },
+      {
+        "path": "src/app/frontend/panel_layer/PanelLayerHost.tsx",
+        "content": "import type { PropsWithChildren } from 'react';\n\nexport function PanelLayerHost(Props: PropsWithChildren)\n{\n    return <>{Props.children}</>;\n}\n"
+      },
+      {
+        "path": "src/app/frontend/panel_layer/PanelLayerTypes.ts",
+        "content": "// layered stack의 자료형. stack의 주인은 BasePanel의 Controller이고, PanelLayerHost가 그린다.\n// 여기에 한 번만 선언한다. Panel 안에 다시 선언하지 않는다.\n\nexport type LayeredPanelPhase =\n    | 'entering'\n    | 'visible'\n    | 'closing';\n\nexport type LayeredCloseReason =\n    | 'confirm'\n    | 'cancel'\n    | 'backdrop'\n    | 'escape'\n    | 'external'\n    | 'replace';\n\nexport interface LayeredPanelEntry<TPayload = unknown, TResult = unknown>\n{\n    PanelId: string;\n    Phase: LayeredPanelPhase;\n    Payload?: TPayload;\n    // 적지 않으면 dismiss할 수 있다는 뜻이다.\n    Dismissible?: boolean;\n    AnchorMetadata?: unknown;\n    OnComplete?: (Result: TResult) => void;\n    OnRequestClose?: (Reason: LayeredCloseReason) => void;\n}\n"
+      },
+      {
+        "path": "src/app/frontend/shell/AppShell.tsx",
+        "content": "import type { PropsWithChildren } from 'react';\nimport { Strings } from '@/core/localization/Strings';\n\n// 화면을 감싸는 껍데기. 입구가 첫 BasePanel을 그 안에 넣는다. 그 전까지는 자리 표시를 보여 준다.\nexport function AppShell(Props: PropsWithChildren)\n{\n    if (Props.children == null)\n    {\n        return (\n            <main>\n                <h1>{Strings.Shell.Heading}</h1>\n                <p>{Strings.Shell.Description}</p>\n            </main>\n        );\n    }\n\n    return <>{Props.children}</>;\n}\n"
+      },
+      {
+        "path": "src/core/config/CommandProfile.ts",
+        "content_file": "templates/starter/electron/core/config/CommandProfile.ts"
+      },
+      {
+        "path": "src/core/infra/ProcessBridgeContract.ts",
+        "content_file": "templates/starter/electron/core/infra/ProcessBridgeContract.ts"
+      },
+      {
+        "path": "src/core/infra/ProcessBridgeClient.ts",
+        "content_file": "templates/starter/electron/core/infra/ProcessBridgeClient.ts"
+      },
+      {
+        "path": "src/core/infra/CommandChannel.ts",
+        "content_file": "templates/starter/electron/core/infra/CommandChannel.ts"
+      },
+      {
+        "path": "src/core/infra/ScreenOperator.ts",
+        "content_file": "templates/starter/electron/core/infra/ScreenOperator.ts"
+      },
+      {
+        "path": "src/core/localization/Strings.ts",
+        "content": "// 사용자에게 보이는 글자는 쓰는 자리가 아니라 여기에 적는다. Section은 이 파일을 읽지 않는다. Controller가 읽어서 내려준다.\nexport const Strings = {\n    Shell: {\n        Heading: 'AppShell',\n        Description: 'Panel-Section bootstrap shell.',\n    },\n};\n"
+      },
+      {
+        "path": "src/core/services/CsvParser.ts",
+        "content_file": "templates/starter/typescript/core/services/CsvParser.ts"
+      },
+      {
+        "path": "src/design/GlobalDesign.global.tsx",
+        "content": "// TODO: 전역 디자인 토큰과 스타일을 여기에 정의한다.\n"
+      },
+      {
+        "path": "src/managers/Manager.ts",
+        "content_file": "templates/starter/typescript/managers/Manager.ts"
+      },
+      {
+        "path": "src/managers/ManagerTypes.ts",
+        "content_file": "templates/starter/typescript/managers/ManagerTypes.ts"
+      },
+      {
+        "path": "src/managers/data/DataTableRecord.ts",
+        "content_file": "templates/starter/typescript/managers/data/DataTableRecord.ts"
+      },
+      {
+        "path": "src/managers/data/DataTableRow.ts",
+        "content_file": "templates/starter/typescript/managers/data/DataTableRow.ts"
+      },
+      {
+        "path": "src/managers/data/DataTable.ts",
+        "content_file": "templates/starter/typescript/managers/data/DataTable.ts"
+      },
+      {
+        "path": "src/managers/data/DataTableManager.ts",
+        "content_file": "templates/starter/typescript/managers/data/DataTableManager.ts"
+      },
+      {
+        "path": "src/managers/data/JsonDataManager.ts",
+        "content_file": "templates/starter/typescript/managers/data/JsonDataManager.ts"
+      },
+      {
+        "path": "src/managers/process_bridge/ProcessBridgeManager.ts",
+        "content_file": "templates/starter/process_bridge/ProcessBridgeManager.ts"
+      },
+      {
+        "path": "src/managers/process_bridge/ProcessBridgeManagerMap.ts",
+        "content_file": "templates/starter/process_bridge/ProcessBridgeManagerMap.ts"
+      },
+      {
+        "path": "src/managers/process_bridge/ProcessBridgeCall.ts",
+        "content_file": "templates/starter/process_bridge/ProcessBridgeCall.ts"
+      },
+      {
+        "path": "src/managers/process_bridge/ProcessBridgeRemote.ts",
+        "content_file": "templates/starter/process_bridge/ProcessBridgeRemote.ts"
+      },
+      {
+        "path": "src/managers/command/CommandManager.ts",
+        "content_file": "templates/starter/electron/managers/command/CommandManager.ts"
+      },
+      {
+        "path": "src/managers/command/CommandManagerTypes.ts",
+        "content_file": "templates/starter/electron/managers/command/CommandManagerTypes.ts"
+      },
+      {
+        "path": "src/managers/command/CommandManagerMap.ts",
+        "content_file": "templates/starter/electron/managers/command/CommandManagerMap.ts"
+      },
+      {
+        "path": "src/managers/command/CommandCall.ts",
+        "content_file": "templates/starter/electron/managers/command/CommandCall.ts"
+      },
+      {
+        "path": "src/managers/command/CommandArguments.ts",
+        "content_file": "templates/starter/electron/managers/command/CommandArguments.ts"
+      },
+      {
+        "path": "src/managers/command/screen_command_manager/ScreenCommandManager.ts",
+        "content_file": "templates/starter/electron/managers/command/screen_command_manager/ScreenCommandManager.ts"
+      },
+      {
+        "path": "src/define/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/panels/base/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/panels/layered/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/panels/Action.ts",
+        "content_file": "templates/starter/typescript/panels/Action.ts"
+      },
+      {
+        "path": "src/panels/ActionTypes.ts",
+        "content_file": "templates/starter/typescript/panels/ActionTypes.ts"
+      },
+      {
+        "path": "src/assets/text_data/table/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "src/assets/text_data/json_data/.gitkeep",
+        "content": ""
+      }
+    ],
+    "node_requirement_packages": [
+      "@electron-forge/cli",
+      "electron"
+    ],
+    "node_minimum": "22.13.0"
+  },
+  "flutter-desktop": {
+    "scaffold_dirs": [
+      "lib/app/command",
+      "lib/app/navigation",
+      "lib/app/panel_layer",
+      "lib/app/router",
+      "lib/app/shell",
+      "lib/core/config",
+      "lib/core/infra",
+      "lib/core/localization",
+      "lib/core/services",
+      "lib/define",
+      "lib/design",
+      "lib/managers",
+      "lib/panels/base",
+      "lib/panels/layered"
+    ],
+    "scaffold_files": [
+      {
+        "path": "lib/main.dart",
+        "content": "import 'package:flutter/widgets.dart';\n\nimport 'package:{project_name}/app/command/command_mode.dart';\nimport 'package:{project_name}/app/command/register_command_channel.dart';\nimport 'package:{project_name}/app/shell/app_shell.dart';\n\nFuture<void> main(List<String> Arguments) async\n{\n  final CommandArguments = ReadCommandArguments(Arguments);\n\n  if (CommandArguments != null)\n  {\n    // 명령으로 실행됐다 (<앱> call ...). 창을 띄우지 않고 그 명령만 처리한다.\n    await StartCommandMode(CommandArguments);\n    return;\n  }\n\n  WidgetsFlutterBinding.ensureInitialized();\n  await RegisterCommandChannel();\n  runApp(const AppShell());\n}\n"
+      },
+      {
+        "path": "lib/app/command/command_mode.dart",
+        "content_file": "templates/starter/flutter_desktop/app/command/command_mode.dart"
+      },
+      {
+        "path": "lib/app/command/register_command_channel.dart",
+        "content_file": "templates/starter/flutter_desktop/app/command/register_command_channel.dart"
+      },
+      {
+        "path": "lib/app/navigation/app_navigator.dart",
+        "content": "class AppNavigator\n{\n  void Navigate(String PanelId, {Object? Payload})\n  {\n    // TODO: 여기서 app router를 거쳐 지금의 BasePanel을 바꾼다.\n  }\n}\n"
+      },
+      {
+        "path": "lib/app/panel_layer/panel_layer_host.dart",
+        "content": "import 'package:flutter/widgets.dart';\n\nclass PanelLayerHost extends StatelessWidget\n{\n  final Widget Child;\n\n  const PanelLayerHost({\n    super.key,\n    required this.Child,\n  });\n\n  @override\n  Widget build(BuildContext context)\n  {\n    return Child;\n  }\n}\n"
+      },
+      {
+        "path": "lib/app/panel_layer/panel_layer_types.dart",
+        "content": "// layered stack의 자료형. stack의 주인은 BasePanel의 Controller이고, PanelLayerHost가 그린다.\n// 여기에 한 번만 선언한다. Panel 안에 다시 선언하지 않는다.\n\nenum LayeredPanelPhase\n{\n  Entering,\n  Visible,\n  Closing,\n}\n\nenum LayeredCloseReason\n{\n  Confirm,\n  Cancel,\n  Backdrop,\n  Escape,\n  External,\n  Replace,\n}\n\nclass LayeredPanelEntry<TPayload, TResult>\n{\n  final String PanelId;\n  final LayeredPanelPhase Phase;\n  final TPayload? Payload;\n  final bool Dismissible;\n  final Object? AnchorMetadata;\n  final void Function(TResult Result)? OnComplete;\n  final void Function(LayeredCloseReason Reason)? OnRequestClose;\n\n  const LayeredPanelEntry({\n    required this.PanelId,\n    required this.Phase,\n    this.Payload,\n    this.Dismissible = true,\n    this.AnchorMetadata,\n    this.OnComplete,\n    this.OnRequestClose,\n  });\n}\n"
+      },
+      {
+        "path": "lib/app/router/app_router.dart",
+        "content": "// TODO: app router를 여기에 정의한다.\n"
+      },
+      {
+        "path": "lib/app/shell/app_shell.dart",
+        "content": "import 'package:flutter/material.dart';\n\nimport 'package:{project_name}/core/localization/strings.dart';\n\nclass AppShell extends StatelessWidget\n{\n  final Widget? Child;\n\n  const AppShell({\n    super.key,\n    this.Child,\n  });\n\n  @override\n  Widget build(BuildContext context)\n  {\n    return MaterialApp(\n      home: Scaffold(\n        body: Child ?? const Center(\n          child: Text(Strings.ShellDescription),\n        ),\n      ),\n    );\n  }\n}\n"
+      },
+      {
+        "path": "lib/core/config/command_profile.dart",
+        "content_file": "templates/starter/flutter_desktop/core/config/command_profile.dart"
+      },
+      {
+        "path": "lib/core/infra/command_channel.dart",
+        "content_file": "templates/starter/flutter_desktop/core/infra/command_channel.dart"
+      },
+      {
+        "path": "lib/core/infra/screen_operator.dart",
+        "content_file": "templates/starter/flutter_desktop/core/infra/screen_operator.dart"
+      },
+      {
+        "path": "lib/core/localization/strings.dart",
+        "content": "// 사용자에게 보이는 글자는 쓰는 자리가 아니라 여기에 적는다. Section은 이 파일을 읽지 않는다. Controller가 읽어서 내려준다.\nclass Strings\n{\n  static const String ShellDescription = 'Panel-Section bootstrap shell.';\n}\n"
+      },
+      {
+        "path": "lib/core/services/csv_parser.dart",
+        "content_file": "templates/starter/dart/core/services/csv_parser.dart"
+      },
+      {
+        "path": "lib/design/global_design.dart",
+        "content": "// TODO: 전역 디자인 토큰과 theme 보조 함수를 여기에 정의한다.\n"
+      },
+      {
+        "path": "lib/managers/manager.dart",
+        "content_file": "templates/starter/dart/managers/manager.dart"
+      },
+      {
+        "path": "lib/managers/manager_types.dart",
+        "content_file": "templates/starter/dart/managers/manager_types.dart"
+      },
+      {
+        "path": "lib/managers/manager_events.dart",
+        "content_file": "templates/starter/flutter_desktop/managers/manager_events.dart"
+      },
+      {
+        "path": "lib/managers/command/command_manager.dart",
+        "content_file": "templates/starter/flutter_desktop/managers/command/command_manager.dart"
+      },
+      {
+        "path": "lib/managers/command/command_manager_types.dart",
+        "content_file": "templates/starter/flutter_desktop/managers/command/command_manager_types.dart"
+      },
+      {
+        "path": "lib/managers/command/command_manager_map.dart",
+        "content_file": "templates/starter/flutter_desktop/managers/command/command_manager_map.dart"
+      },
+      {
+        "path": "lib/managers/command/command_call.dart",
+        "content_file": "templates/starter/flutter_desktop/managers/command/command_call.dart"
+      },
+      {
+        "path": "lib/managers/command/command_arguments.dart",
+        "content_file": "templates/starter/flutter_desktop/managers/command/command_arguments.dart"
+      },
+      {
+        "path": "lib/managers/command/screen_command_manager/screen_command_manager.dart",
+        "content_file": "templates/starter/flutter_desktop/managers/command/screen_command_manager/screen_command_manager.dart"
+      },
+      {
+        "path": "lib/managers/data/data_table_record.dart",
+        "content_file": "templates/starter/dart/managers/data/data_table_record.dart"
+      },
+      {
+        "path": "lib/managers/data/data_table_row.dart",
+        "content_file": "templates/starter/dart/managers/data/data_table_row.dart"
+      },
+      {
+        "path": "lib/managers/data/data_table.dart",
+        "content_file": "templates/starter/dart/managers/data/data_table.dart"
+      },
+      {
+        "path": "lib/managers/data/data_table_manager.dart",
+        "content_file": "templates/starter/dart/managers/data/data_table_manager.dart"
+      },
+      {
+        "path": "lib/managers/data/json_data_manager.dart",
+        "content_file": "templates/starter/dart/managers/data/json_data_manager.dart"
+      },
+      {
+        "path": "lib/define/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "lib/panels/base/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "lib/panels/layered/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "lib/panels/action.dart",
+        "content_file": "templates/starter/dart/panels/action.dart"
+      },
+      {
+        "path": "assets/text_data/table/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "assets/text_data/json_data/.gitkeep",
+        "content": ""
+      }
+    ]
+  },
+  "flutter-mobile": {
+    "scaffold_dirs": [
+      "lib/app/navigation",
+      "lib/app/panel_layer",
+      "lib/app/router",
+      "lib/app/shell",
+      "lib/core/config",
+      "lib/core/infra",
+      "lib/core/localization",
+      "lib/core/services",
+      "lib/define",
+      "lib/design",
+      "lib/managers",
+      "lib/panels/base",
+      "lib/panels/layered"
+    ],
+    "scaffold_files": [
+      {
+        "path": "lib/main.dart",
+        "content": "import 'package:flutter/widgets.dart';\n\nimport 'package:{project_name}/app/shell/app_shell.dart';\n\nvoid main()\n{\n  runApp(const AppShell());\n}\n"
+      },
+      {
+        "path": "lib/app/navigation/app_navigator.dart",
+        "content": "class AppNavigator\n{\n  void Navigate(String PanelId, {Object? Payload})\n  {\n    // TODO: 여기서 app router를 거쳐 지금의 BasePanel을 바꾼다.\n  }\n}\n"
+      },
+      {
+        "path": "lib/app/panel_layer/panel_layer_host.dart",
+        "content": "import 'package:flutter/widgets.dart';\n\nclass PanelLayerHost extends StatelessWidget\n{\n  final Widget Child;\n\n  const PanelLayerHost({\n    super.key,\n    required this.Child,\n  });\n\n  @override\n  Widget build(BuildContext context)\n  {\n    return Child;\n  }\n}\n"
+      },
+      {
+        "path": "lib/app/panel_layer/panel_layer_types.dart",
+        "content": "// layered stack의 자료형. stack의 주인은 BasePanel의 Controller이고, PanelLayerHost가 그린다.\n// 여기에 한 번만 선언한다. Panel 안에 다시 선언하지 않는다.\n\nenum LayeredPanelPhase\n{\n  Entering,\n  Visible,\n  Closing,\n}\n\nenum LayeredCloseReason\n{\n  Confirm,\n  Cancel,\n  Backdrop,\n  Escape,\n  External,\n  Replace,\n}\n\nclass LayeredPanelEntry<TPayload, TResult>\n{\n  final String PanelId;\n  final LayeredPanelPhase Phase;\n  final TPayload? Payload;\n  final bool Dismissible;\n  final Object? AnchorMetadata;\n  final void Function(TResult Result)? OnComplete;\n  final void Function(LayeredCloseReason Reason)? OnRequestClose;\n\n  const LayeredPanelEntry({\n    required this.PanelId,\n    required this.Phase,\n    this.Payload,\n    this.Dismissible = true,\n    this.AnchorMetadata,\n    this.OnComplete,\n    this.OnRequestClose,\n  });\n}\n"
+      },
+      {
+        "path": "lib/app/router/app_router.dart",
+        "content": "// TODO: app router를 여기에 정의한다.\n"
+      },
+      {
+        "path": "lib/app/shell/app_shell.dart",
+        "content": "import 'package:flutter/material.dart';\n\nimport 'package:{project_name}/core/localization/strings.dart';\n\nclass AppShell extends StatelessWidget\n{\n  final Widget? Child;\n\n  const AppShell({\n    super.key,\n    this.Child,\n  });\n\n  @override\n  Widget build(BuildContext context)\n  {\n    return MaterialApp(\n      home: Scaffold(\n        body: Child ?? const Center(\n          child: Text(Strings.ShellDescription),\n        ),\n      ),\n    );\n  }\n}\n"
+      },
+      {
+        "path": "lib/core/config/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "lib/core/infra/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "lib/core/localization/strings.dart",
+        "content": "// 사용자에게 보이는 글자는 쓰는 자리가 아니라 여기에 적는다. Section은 이 파일을 읽지 않는다. Controller가 읽어서 내려준다.\nclass Strings\n{\n  static const String ShellDescription = 'Panel-Section bootstrap shell.';\n}\n"
+      },
+      {
+        "path": "lib/core/services/csv_parser.dart",
+        "content_file": "templates/starter/dart/core/services/csv_parser.dart"
+      },
+      {
+        "path": "lib/design/global_design.dart",
+        "content": "// TODO: 전역 디자인 토큰과 theme 보조 함수를 여기에 정의한다.\n"
+      },
+      {
+        "path": "lib/managers/manager.dart",
+        "content_file": "templates/starter/dart/managers/manager.dart"
+      },
+      {
+        "path": "lib/managers/manager_types.dart",
+        "content_file": "templates/starter/dart/managers/manager_types.dart"
+      },
+      {
+        "path": "lib/managers/data/data_table_record.dart",
+        "content_file": "templates/starter/dart/managers/data/data_table_record.dart"
+      },
+      {
+        "path": "lib/managers/data/data_table_row.dart",
+        "content_file": "templates/starter/dart/managers/data/data_table_row.dart"
+      },
+      {
+        "path": "lib/managers/data/data_table.dart",
+        "content_file": "templates/starter/dart/managers/data/data_table.dart"
+      },
+      {
+        "path": "lib/managers/data/data_table_manager.dart",
+        "content_file": "templates/starter/dart/managers/data/data_table_manager.dart"
+      },
+      {
+        "path": "lib/managers/data/json_data_manager.dart",
+        "content_file": "templates/starter/dart/managers/data/json_data_manager.dart"
+      },
+      {
+        "path": "lib/define/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "lib/panels/base/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "lib/panels/layered/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "lib/panels/action.dart",
+        "content_file": "templates/starter/dart/panels/action.dart"
+      },
+      {
+        "path": "assets/text_data/table/.gitkeep",
+        "content": ""
+      },
+      {
+        "path": "assets/text_data/json_data/.gitkeep",
+        "content": ""
+      }
+    ],
+    "post_create_notes": [
+      "FlutterMobileDevice",
+      "FlutterMobileDeviceGuide"
+    ]
+  }
+}

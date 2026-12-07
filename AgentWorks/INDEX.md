@@ -32,17 +32,16 @@ AgentWorks/
 ## 4) 읽기 순서
 
 1. `docs/INDEX.md`
-2. `docs/project-rules/architecture/`
-3. 플랫폼 특화 제약이 있으면 `docs/project-rules/platform/`
-4. 현재 작업이 있으면 `WorkDocs/README.md`
-5. 기존 작업 조회가 필요하면 `WorkDocs/query_workdocs.py`
-6. 새 작업 생성이 필요하면 `WorkDocs/create_workdoc.py`
-7. 필요 시 `planning/`
+2. `docs/project-rules/`
+3. 현재 작업이 있으면 `WorkDocs/README.md`
+4. 기존 작업 조회가 필요하면 `WorkDocs/README.md`의 1절
+5. 새 작업 생성이 필요하면 `WorkDocs/README.md`의 2절과 3절
+6. 필요 시 `planning/`
 
 ## 5) 기본 원칙
 
 - 실제 작업 진행 문서는 `WorkDocs/` 아래 작업 루트에 둔다.
-- 새 작업은 `WorkDocs/create_workdoc.py`로 만든다.
+- 새 작업은 `WorkDocs/README.md`의 2절과 3절 순서대로 `WorkDocs/templates/`를 복사해서 만든다.
 - 작업 완료 판정은 `WorkDocs/<type>/<work-root>/TODO_*/Checklist.md`와 `review/README.md`를 기준으로 한다.
 - `docs/`에는 작업 진행 상태를 두지 않는다.
 - `planning/`은 구현 전 설계와 panel 생산라인 계획에 사용한다.

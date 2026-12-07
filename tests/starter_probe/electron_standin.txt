@@ -1,0 +1,80 @@
+// Stand-ins for the parts of Electron and Node.js that the Electron starter code uses under src/core/infra.
+// tests/starter_code.test.ts copies this into a scaffolded project as electron_standin.d.ts, so the starter code compiles there without Electron and Node.js typings.
+// Only what the starter code calls is declared. If a starter file starts using more, the compile in that test fails and this file gets the new member.
+declare module 'electron'
+{
+    export const app: {
+        isPackaged: boolean;
+        getName(): string;
+        getPath(Name: string): string;
+    };
+
+    export class BrowserWindow
+    {
+        public static getFocusedWindow(): BrowserWindow | null;
+        public static getAllWindows(): BrowserWindow[];
+        public webContents: { executeJavaScript(Code: string, UserGesture?: boolean): Promise<unknown> };
+        public isDestroyed(): boolean;
+    }
+}
+
+declare module 'net'
+{
+    namespace net
+    {
+        interface Socket
+        {
+            destroyed: boolean;
+            setEncoding(Encoding: string): void;
+            on(Event: 'data', Listener: (Chunk: string) => void): void;
+            on(Event: 'error', Listener: (Problem: Error) => void): void;
+            once(Event: 'connect' | 'close', Listener: () => void): void;
+            once(Event: 'error', Listener: (Problem: Error) => void): void;
+            write(Text: string): void;
+            destroy(): void;
+        }
+
+        interface Server
+        {
+            once(Event: 'error', Listener: (Problem: NodeJS.ErrnoException) => void): void;
+            listen(Path: string): void;
+        }
+
+        function createServer(Listener: (Socket: Socket) => void): Server;
+        function connect(Path: string): Socket;
+    }
+
+    export default net;
+}
+
+declare module 'fs'
+{
+    namespace fs
+    {
+        function rmSync(Target: string, Options: { force: boolean }): void;
+        function mkdirSync(Target: string, Options: { recursive: boolean }): void;
+    }
+
+    export default fs;
+}
+
+declare module 'path'
+{
+    namespace path
+    {
+        function join(...Parts: string[]): string;
+        function dirname(Target: string): string;
+    }
+
+    export default path;
+}
+
+declare namespace NodeJS
+{
+    interface ErrnoException extends Error
+    {
+        code?: string;
+    }
+}
+
+declare const process: { platform: string };

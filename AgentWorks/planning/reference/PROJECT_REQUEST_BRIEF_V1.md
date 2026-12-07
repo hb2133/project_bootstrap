@@ -67,13 +67,7 @@
 - anchor popup, overlay stack, split layout 등 특별히 조심할 구조:
 
 ## 10) 플랫폼 힌트
-- 1차 대상 플랫폼:
-  - Node / Next.js
-  - Flutter Mobile
-  - Flutter Desktop
-  - WXT
-  - Electron
-  - 아직 미정
+- 대상 플랫폼: Electron
 - 입력 방식:
   - 마우스 중심
   - 터치 중심
@@ -95,7 +89,7 @@
   - panel 생성용 html 프롬프트
   - panel / section html 시안 방향
   - 전부
-- Codex가 먼저 정리해줬으면 하는 것:
+- 코딩 에이전트가 먼저 정리해줬으면 하는 것:
 - 디자인 모델이 먼저 시도해줬으면 하는 것:
 
 ## 13) 기타 메모

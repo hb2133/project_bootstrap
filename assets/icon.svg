@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- 앱 아이콘의 원본. 뜻: 틀(뒤의 테두리)에서 새 프로젝트(앞의 채운 칸)를 찍어 낸다. -->
+  <!-- 색은 GlobalDesign의 ink, paper 토큰과 accent 계열이다. -->
+  <!-- 좌표는 16의 배수로 두었다. 16px과 32px에서도 가장자리가 픽셀에 맞는다. -->
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="#191917"/>
+  <rect x="56" y="56" width="96" height="96" rx="20" fill="none" stroke="#c2b5a3" stroke-width="16"/>
+  <rect x="80" y="80" width="144" height="144" rx="30" fill="#191917"/>
+  <rect x="96" y="96" width="112" height="112" rx="22" fill="#f6f5f2"/>
+</svg>

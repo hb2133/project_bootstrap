@@ -1,0 +1,267 @@
+{
+  "list.names": [
+    "Echo.Repeat",
+    "Echo.Count",
+    "Echo.Keep",
+    "Echo.Nothing",
+    "Echo.Fail"
+  ],
+  "list.item": {
+    "Name": "Echo.Keep",
+    "Summary": "Gives the value back.",
+    "Args": [
+      {
+        "Name": "Value",
+        "Kind": "json",
+        "Summary": "Any value.",
+        "IsOptional": false
+      },
+      {
+        "Name": "IsLoud",
+        "Kind": "boolean",
+        "Summary": "A flag.",
+        "IsOptional": true
+      }
+    ]
+  },
+  "list.request": true,
+  "run.result": {
+    "Ok": true,
+    "Result": "abab"
+  },
+  "run.numberFromText": {
+    "Ok": true,
+    "Result": "ababab"
+  },
+  "run.async": {
+    "Ok": true,
+    "Result": 2
+  },
+  "run.jsonFromText": {
+    "Ok": true,
+    "Result": {
+      "Value": {
+        "A": [
+          1,
+          2
+        ]
+      },
+      "IsLoud": true,
+      "HasIsLoud": true
+    }
+  },
+  "run.jsonAsValue": {
+    "Ok": true,
+    "Result": {
+      "Value": {
+        "A": 1
+      },
+      "IsLoud": false,
+      "HasIsLoud": true
+    }
+  },
+  "run.optionalLeftOut": {
+    "Ok": true,
+    "Result": {
+      "Value": 1,
+      "IsLoud": null,
+      "HasIsLoud": false
+    }
+  },
+  "run.noArgsGiven": {
+    "Ok": true,
+    "Result": 2
+  },
+  "run.noResult": {
+    "Ok": true,
+    "Result": null
+  },
+  "run.throws": {
+    "Ok": false,
+    "Error": "failed on purpose"
+  },
+  "event.seen": [
+    [
+      "EchoCommandManager.Repeated",
+      {
+        "Text": "ab",
+        "Calls": 1
+      }
+    ],
+    [
+      "EchoCommandManager.Repeated",
+      {
+        "Text": "ab",
+        "Calls": 2
+      }
+    ]
+  ],
+  "refuse.unknownCommand": {
+    "Ok": false,
+    "Error": "Command: no command is registered as \"Echo.Nope\"."
+  },
+  "refuse.unknownGroup": {
+    "Ok": false,
+    "Error": "Command: no command is registered as \"Nope.Repeat\"."
+  },
+  "refuse.noGroup": {
+    "Ok": false,
+    "Error": "Command: no command is registered as \"Repeat\"."
+  },
+  "refuse.fullManagerName": {
+    "Ok": false,
+    "Error": "Command: no command is registered as \"EchoCommandManager.Repeat\"."
+  },
+  "refuse.notACommand": {
+    "Ok": false,
+    "Error": "Command: no command is registered as \"Echo.Hidden\"."
+  },
+  "refuse.inherited": {
+    "Ok": false,
+    "Error": "Command: no command is registered as \"Echo.Emit\"."
+  },
+  "refuse.prototypeName": {
+    "Ok": false,
+    "Error": "Command: no command is registered as \"Echo.constructor\"."
+  },
+  "refuse.missingArg": {
+    "Ok": false,
+    "Error": "Command: argument \"Times\" is required."
+  },
+  "refuse.unknownArg": {
+    "Ok": false,
+    "Error": "Command: unknown argument \"Extra\". Arguments: Text, Times."
+  },
+  "refuse.wrongKind": {
+    "Ok": false,
+    "Error": "Command: argument \"Times\" must be a number."
+  },
+  "refuse.textMustBeText": {
+    "Ok": false,
+    "Error": "Command: argument \"Text\" must be a string."
+  },
+  "refuse.badBoolean": {
+    "Ok": false,
+    "Error": "Command: argument \"IsLoud\" must be a boolean."
+  },
+  "refuse.badJson": {
+    "Ok": false,
+    "Error": "Command: argument \"Value\" is not valid JSON."
+  },
+  "refuse.argsNotObject": {
+    "Ok": false,
+    "Error": "Command: arguments must be an object."
+  },
+  "refuse.nameNotText": {
+    "Ok": false,
+    "Error": "Command: the request is not valid."
+  },
+  "refuse.notARequest": {
+    "Ok": false,
+    "Error": "Command: the request is not valid."
+  },
+  "refuse.nothing": {
+    "Ok": false,
+    "Error": "Command: the request is not valid."
+  },
+  "parse.list": {
+    "Kind": "Request",
+    "Request": {
+      "Kind": "List"
+    },
+    "IsStandalone": false
+  },
+  "parse.run": {
+    "Kind": "Request",
+    "Request": {
+      "Kind": "Run",
+      "Name": "Echo.Repeat",
+      "Args": {
+        "Text": "two words",
+        "Times": "2"
+      }
+    },
+    "IsStandalone": false
+  },
+  "parse.valueLooksLikeFlag": {
+    "Kind": "Usage",
+    "Message": "Command: \"--Text\" needs a value."
+  },
+  "parse.flagEatsNoFlag": {
+    "Kind": "Usage",
+    "Message": "Command: \"--Text\" needs a value."
+  },
+  "parse.dashesAfterEquals": {
+    "Kind": "Request",
+    "Request": {
+      "Kind": "Run",
+      "Name": "Echo.Repeat",
+      "Args": {
+        "Text": "--x"
+      }
+    },
+    "IsStandalone": false
+  },
+  "parse.equalsForm": {
+    "Kind": "Request",
+    "Request": {
+      "Kind": "Run",
+      "Name": "Echo.Repeat",
+      "Args": {
+        "Text": "a=b",
+        "Times": "2"
+      }
+    },
+    "IsStandalone": true
+  },
+  "parse.emptyAfterEquals": {
+    "Kind": "Request",
+    "Request": {
+      "Kind": "Run",
+      "Name": "Echo.Repeat",
+      "Args": {
+        "Text": ""
+      }
+    },
+    "IsStandalone": false
+  },
+  "parse.json": {
+    "Kind": "Request",
+    "Request": {
+      "Kind": "Run",
+      "Name": "Echo.Keep",
+      "Args": {
+        "Value": [
+          1
+        ],
+        "IsLoud": "false"
+      }
+    },
+    "IsStandalone": false
+  },
+  "parse.standalone": {
+    "Kind": "Request",
+    "Request": {
+      "Kind": "Run",
+      "Name": "Echo.Count",
+      "Args": {}
+    },
+    "IsStandalone": true
+  },
+  "parse.noName": {
+    "Kind": "Usage",
+    "Message": "Command: a command name is required."
+  },
+  "parse.flagWithoutValue": {
+    "Kind": "Usage",
+    "Message": "Command: \"--Text\" needs a value."
+  },
+  "parse.jsonNotObject": {
+    "Kind": "Usage",
+    "Message": "Command: \"--json\" needs a JSON object."
+  },
+  "parse.secondName": {
+    "Kind": "Usage",
+    "Message": "Command: unexpected \"Echo.Repeat\". Arguments are written as --<Arg>=<value>."
+  }
+}
